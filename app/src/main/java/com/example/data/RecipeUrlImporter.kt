@@ -17,8 +17,8 @@ sealed class UrlImportResult {
 
 object RecipeUrlImporter {
     private val client = OkHttpClient.Builder()
-        .connectTimeout(12, TimeUnit.SECONDS)
-        .readTimeout(15, TimeUnit.SECONDS)
+        .connectTimeout(9, TimeUnit.SECONDS)
+        .readTimeout(12, TimeUnit.SECONDS)
         .followRedirects(true)
         .build()
 
@@ -27,15 +27,29 @@ object RecipeUrlImporter {
         setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)
     )
 
+    private val ogTitleRegex = Regex(
+        """<meta[^>]*property\s*=\s*["']og:title["'][^>]*content\s*=\s*["']([^"']+)["']""",
+        RegexOption.IGNORE_CASE
+    )
+
+    private val titleTagRegex = Regex("""<title[^>]*>(.*?)</title>""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+
     suspend fun importFromUrl(rawUrl: String): UrlImportResult = withContext(Dispatchers.IO) {
         val normalizedUrl = normalizeUrl(rawUrl)
             ?: return@withContext UrlImportResult.Error("Vul een geldige website-link in (bijv. https://...)")
 
-        val html = fetchViaAllOrigins(normalizedUrl)
-            ?: fetchDirectly(normalizedUrl)
-            ?: return@withContext UrlImportResult.Error(
-                "Kon de pagina niet ophalen. Plak de recepttekst hieronder als fallback."
+        val encoded = URLEncoder.encode(normalizedUrl, "UTF-8")
+        val html = fetchDirectly(normalizedUrl)
+            ?: fetchRawUrl("https://api.allorigins.win/raw?url=$encoded")
+            ?: fetchRawUrl("https://api.codetabs.com/v1/proxy?quest=$encoded")
+            ?: fetchRawUrl("https://corsproxy.io/?url=$encoded")
+            ?: fetchViaAllOriginsJson(encoded)
+
+        if (html == null) {
+            return@withContext UrlImportResult.Error(
+                "Deze website blokkeert automatisch ophalen. Kopieer de recepttekst en plak hem hieronder in het fallback-veld."
             )
+        }
 
         val recipeJson = extractRecipeJsonLd(html)
         if (recipeJson != null) {
@@ -43,45 +57,36 @@ object RecipeUrlImporter {
             return@withContext UrlImportResult.Success(draft)
         }
 
-        // Fallback: gebruik titel uit URL-slug indien geen JSON-LD aanwezig
-        val fallbackDraft = DutchRecipeParser.parse(normalizedUrl)
-        if (fallbackDraft.ingredients.isEmpty()) {
-            UrlImportResult.Error(
-                "Geen Schema.org receptdata gevonden op deze pagina. Plak de ingrediënten hieronder."
+        val ogTitle = ogTitleRegex.find(html)?.groupValues?.getOrNull(1)
+            ?: titleTagRegex.find(html)?.groupValues?.getOrNull(1)
+        val cleanTitle = ogTitle?.let { decodeHtmlEntities(it) }?.takeIf { it.isNotBlank() }
+
+        if (cleanTitle != null) {
+            return@withContext UrlImportResult.Success(
+                ParsedRecipeDraft(
+                    title = cleanTitle.substringBefore(" | ").substringBefore(" - ").trim(),
+                    prepMinutes = 25,
+                    baseServings = 4.0,
+                    sourceUrl = normalizedUrl,
+                    instructions = "",
+                    ingredients = emptyList()
+                )
             )
-        } else {
-            UrlImportResult.Success(fallbackDraft)
         }
+
+        UrlImportResult.Error(
+            "Geen Schema.org receptdata gevonden op deze pagina. Kopieer en plak de ingrediënten hieronder."
+        )
     }
 
     private fun normalizeUrl(raw: String): String? {
         val trimmed = raw.trim()
         if (trimmed.isBlank()) return null
-        val withScheme = when {
+        return when {
             trimmed.startsWith("http://", ignoreCase = true) -> trimmed
             trimmed.startsWith("https://", ignoreCase = true) -> trimmed
             trimmed.contains(".") -> "https://$trimmed"
-            else -> return null
-        }
-        return withScheme
-    }
-
-    private fun fetchViaAllOrigins(url: String): String? {
-        return try {
-            val encoded = URLEncoder.encode(url, "UTF-8")
-            val proxyUrl = "https://api.allorigins.win/get?url=$encoded"
-            val req = Request.Builder()
-                .url(proxyUrl)
-                .header("Accept", "application/json")
-                .build()
-            client.newCall(req).execute().use { res ->
-                if (!res.isSuccessful) return null
-                val body = res.body?.string() ?: return null
-                val obj = JSONObject(body)
-                obj.optString("contents").takeIf { it.isNotBlank() }
-            }
-        } catch (_: Exception) {
-            null
+            else -> null
         }
     }
 
@@ -89,34 +94,82 @@ object RecipeUrlImporter {
         return try {
             val req = Request.Builder()
                 .url(url)
-                .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36")
+                .header(
+                    "User-Agent",
+                    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+                )
+                .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+                .header("Accept-Language", "nl-NL,nl;q=0.9,en;q=0.7")
                 .build()
             client.newCall(req).execute().use { res ->
                 if (!res.isSuccessful) return null
-                res.body?.string()?.takeIf { it.isNotBlank() }
+                val body = res.body?.string() ?: return null
+                body.takeIf { isValidRecipeHtml(it) }
             }
         } catch (_: Exception) {
             null
         }
     }
 
+    private fun fetchRawUrl(proxyUrl: String): String? {
+        return try {
+            val req = Request.Builder()
+                .url(proxyUrl)
+                .header("Accept", "text/html,application/xhtml+xml,*/*")
+                .build()
+            client.newCall(req).execute().use { res ->
+                if (!res.isSuccessful) return null
+                val body = res.body?.string() ?: return null
+                body.takeIf { isValidRecipeHtml(it) }
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun fetchViaAllOriginsJson(encodedUrl: String): String? {
+        return try {
+            val req = Request.Builder()
+                .url("https://api.allorigins.win/get?url=$encodedUrl")
+                .header("Accept", "application/json")
+                .build()
+            client.newCall(req).execute().use { res ->
+                if (!res.isSuccessful) return null
+                val body = res.body?.string() ?: return null
+                val contents = JSONObject(body).optString("contents")
+                contents.takeIf { isValidRecipeHtml(it) }
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun isValidRecipeHtml(body: String): Boolean {
+        if (body.length < 200) return false
+        val lower = body.lowercase(Locale.ROOT)
+        // Blokkeer typische bot/challenge-pagina's zonder receptdata
+        if (!lower.contains("ld+json") && (lower.contains("just a moment") || lower.contains("cf-browser-verification"))) {
+            return false
+        }
+        return lower.contains("<html") || lower.contains("ld+json")
+    }
+
     private fun extractRecipeJsonLd(html: String): JSONObject? {
-        val matches = ldJsonRegex.findAll(html)
-        for (match in matches) {
-            val jsonText = match.groupValues[1].trim()
-            if (jsonText.isBlank()) continue
-            val parsed = parseJsonLdBlock(jsonText)
-            if (parsed != null) return parsed
+        for (match in ldJsonRegex.findAll(html)) {
+            val sanitized = match.groupValues[1]
+                .trim()
+                .replace(Regex("""[\u0000-\u0008\u000B\u000C\u000E-\u001F]"""), "")
+            if (sanitized.isBlank()) continue
+            parseJsonLdBlock(sanitized)?.let { return it }
         }
         return null
     }
 
     private fun parseJsonLdBlock(rawJson: String): JSONObject? {
         return try {
-            val trimmed = rawJson.trim()
             when {
-                trimmed.startsWith("[") -> findRecipeInArray(JSONArray(trimmed))
-                trimmed.startsWith("{") -> findRecipeInObject(JSONObject(trimmed))
+                rawJson.startsWith("[") -> findRecipeInArray(JSONArray(rawJson))
+                rawJson.startsWith("{") -> findRecipeInObject(JSONObject(rawJson))
                 else -> null
             }
         } catch (_: Exception) {
@@ -137,8 +190,7 @@ object RecipeUrlImporter {
 
     private fun findRecipeInArray(arr: JSONArray): JSONObject? {
         for (i in 0 until arr.length()) {
-            val item = arr.opt(i)
-            when (item) {
+            when (val item = arr.opt(i)) {
                 is JSONObject -> findRecipeInObject(item)?.let { return it }
                 is JSONArray -> findRecipeInArray(item)?.let { return it }
             }

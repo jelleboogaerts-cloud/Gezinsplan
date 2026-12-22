@@ -938,6 +938,9 @@
         if (tok === '½') return 0.5;
         if (tok === '¼') return 0.25;
         if (tok === '¾') return 0.75;
+        if (tok === '⅓') return 0.33;
+        if (tok === '⅔') return 0.67;
+        if (tok === '⅛') return 0.125;
         if (tok.includes('/')) {
           const [a, b] = tok.split('/').map(Number);
           return b ? a / b : null;
@@ -949,11 +952,12 @@
       function capFirst(s) { s = (s || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
 
       function parseIngredientLine(line) {
-        const m = String(line || '').match(/^\s*[-•*☐✓]?\s*(\d+(?:[.,]\d+)?|\d+\/\d+|½|¼|¾)\s*([a-zA-Zéëïöü]+)?\s+(.+)$/);
+        const cleaned = String(line || '').replace(/\s+/g, ' ').trim();
+        const m = cleaned.match(/^\s*[-•*☐✓]?\s*(\d+(?:[.,]\d+)?|\d+\/\d+|[½¼¾⅓⅔⅛])\s*([a-zA-Zéëïöü]+\.?)?\s+(.+)$/);
         if (!m) return null;
         const amount = parseFraction(m[1]);
         if (amount == null) return null;
-        const second = (m[2] || '').trim();
+        const second = (m[2] || '').replace(/\.$/, '').trim();
         const rest = (m[3] || '').trim();
         let unit = 'stuks', name = '';
         if (second && KNOWN_UNITS.has(second.toLowerCase())) {
@@ -1073,31 +1077,94 @@
         return null;
       }
 
-      async function importRecipeFromUrl(rawUrl) {
+      async function fetchWithTimeout(url, timeoutMs) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          return await fetch(url, { signal: ctrl.signal });
+        } finally {
+          clearTimeout(t);
+        }
+      }
+
+      function isValidHtmlResponse(text) {
+        if (!text || text.length < 200) return false;
+        const lower = text.toLowerCase();
+        if (!lower.includes('ld+json') && (lower.includes('just a moment') || lower.includes('cf-browser-verification'))) {
+          return false;
+        }
+        return lower.includes('<html') || lower.includes('ld+json');
+      }
+
+      async function fetchRecipeHtmlViaProxies(url, onProgress) {
+        const enc = encodeURIComponent(url);
+        const attempts = [
+          { name: 'allorigins-raw', url: 'https://api.allorigins.win/raw?url=' + enc, json: false },
+          { name: 'codetabs', url: 'https://api.codetabs.com/v1/proxy?quest=' + enc, json: false },
+          { name: 'corsproxy', url: 'https://corsproxy.io/?url=' + enc, json: false },
+          { name: 'allorigins-get', url: 'https://api.allorigins.win/get?url=' + enc, json: true }
+        ];
+
+        for (let i = 0; i < attempts.length; i++) {
+          if (onProgress) onProgress(`Poging ${i + 1}/${attempts.length} om recept op te halen...`);
+          try {
+            const res = await fetchWithTimeout(attempts[i].url, 9000);
+            if (!res.ok) continue;
+            let html = '';
+            if (attempts[i].json) {
+              const data = await res.json();
+              html = data && data.contents ? String(data.contents) : '';
+            } else {
+              html = await res.text();
+            }
+            if (isValidHtmlResponse(html)) return html;
+          } catch (e) {
+            /* probeer volgende proxy */
+          }
+        }
+        return null;
+      }
+
+      async function importRecipeFromUrl(rawUrl, onProgress) {
         let url = String(rawUrl || '').trim();
         if (!url) throw new Error('Vul eerst een website-link (URL) in.');
         if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
 
-        const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent(url);
-        const res = await fetch(proxyUrl);
-        if (!res.ok) throw new Error('Kon de pagina niet ophalen via proxy. Plak de recepttekst hieronder als fallback.');
-        const data = await res.json();
-        const html = data && data.contents ? data.contents : '';
-        if (!html) throw new Error('Leeg antwoord van website. Plak de recepttekst hieronder als fallback.');
+        const html = await fetchRecipeHtmlViaProxies(url, onProgress);
+        if (!html) {
+          throw new Error('Deze website blokkeert automatisch ophalen (bijv. beveiliging tegen bots). Kopieer de recepttekst op de site en plak hem hieronder in het fallback-veld.');
+        }
 
         const scriptRegex = /<script[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
         let match;
         let recipeJson = null;
         while ((match = scriptRegex.exec(html)) !== null) {
           try {
-            const parsed = JSON.parse(match[1].trim());
+            const sanitized = match[1].trim().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+            const parsed = JSON.parse(sanitized);
             recipeJson = findRecipeJsonLd(parsed);
             if (recipeJson) break;
           } catch (e) { /* skip invalid block */ }
         }
 
         if (!recipeJson) {
-          throw new Error('Geen Schema.org receptdata gevonden op deze pagina. Plak de recepttekst hieronder als fallback.');
+          const ogMatch = html.match(/<meta[^>]*property\s*=\s*["']og:title["'][^>]*content\s*=\s*["']([^"']+)["']/i) ||
+            html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+          if (ogMatch && ogMatch[1]) {
+            const title = decodeHtml(ogMatch[1]).split(' | ')[0].split(' - ')[0].trim();
+            if (title) {
+              return {
+                title,
+                prepMinutes: 25,
+                baseServings: 4,
+                sourceUrl: url,
+                instructions: '',
+                ingredients: [],
+                partial: true
+              };
+            }
+          }
+          throw new Error('Geen Schema.org receptdata gevonden op deze pagina. Kopieer de ingrediënten en plak ze hieronder in het fallback-veld.');
         }
 
         const totalMin = parseIsoDurationMinutes(recipeJson.totalTime) ||
@@ -1137,7 +1204,8 @@
           baseServings,
           sourceUrl: url,
           instructions: steps.map((s, i) => /^\d+[.)]\s/.test(s) ? s : `${i + 1}. ${s}`).join('\n'),
-          ingredients
+          ingredients,
+          partial: false
         };
       }
 
@@ -1619,7 +1687,10 @@
           status.className = 'url-status';
           status.textContent = '';
           try {
-            const draft = await importRecipeFromUrl(urlVal);
+            const draft = await importRecipeFromUrl(urlVal, msg => {
+              status.className = 'url-status';
+              status.textContent = msg;
+            });
             document.getElementById('rec-title').value = draft.title;
             document.getElementById('rec-min').value = draft.prepMinutes;
             document.getElementById('rec-serv').value = draft.baseServings;
@@ -1627,8 +1698,13 @@
             draftUrl = draft.sourceUrl;
             draftIngredients = draft.ingredients;
             renderPreview();
-            status.className = 'url-status ok';
-            status.textContent = `Recept uitgelezen (${draft.ingredients.length} ingrediënten).`;
+            if (draft.partial) {
+              status.className = 'url-status err';
+              status.textContent = 'Titel gevonden, maar geen ingrediënten in Schema.org. Plak de ingrediënten hieronder in het fallback-veld.';
+            } else {
+              status.className = 'url-status ok';
+              status.textContent = `Recept uitgelezen (${draft.ingredients.length} ingrediënten).`;
+            }
           } catch (err) {
             status.className = 'url-status err';
             status.textContent = err.message || 'Ophalen mislukt. Gebruik het fallback tekstveld hieronder.';
