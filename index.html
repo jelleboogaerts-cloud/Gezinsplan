@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2E6B56" />
+  <title>Gezinsplan — Maaltijden, Boodschappen &amp; Sport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2E6B56;
+      --primary-dark: #204D3D;
+      --primary-container: #DCEBE4;
+      --on-primary-container: #133328;
+      --secondary: #C85F3B;
+      --secondary-container: #FBE6DD;
+      --on-secondary-container: #4A1D0E;
+      --tertiary: #C98A2E;
+      --tertiary-container: #FAEFD8;
+      --on-tertiary-container: #472F07;
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-low: #FDFBF8;
+      --surface-variant: #F1ECE3;
+      --ink: #1E2923;
+      --ink-secondary: #53625A;
+      --outline: #D9D2C5;
+      --outline-light: #E7E1D6;
+      --danger: #BA3A32;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 26px;
+      --shadow-sm: 0 2px 8px rgba(30, 41, 35, 0.05);
+      --shadow-md: 0 8px 24px rgba(30, 41, 35, 0.09);
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #8CCFB5;
+        --primary-dark: #74BFA2;
+        --primary-container: #1E4738;
+        --on-primary-container: #CAE9DC;
+        --secondary: #F09A7A;
+        --secondary-container: #5E2B1A;
+        --on-secondary-container: #FCE3D9;
+        --tertiary: #ECC174;
+        --tertiary-container: #4E3712;
+        --on-tertiary-container: #FAEBD0;
+        --bg: #131A16;
+        --surface: #1B241F;
+        --surface-low: #17201B;
+        --surface-variant: #25312A;
+        --ink: #ECF1ED;
+        --ink-secondary: #B3C0B8;
+        --outline: #3A4940;
+        --outline-light: #2D3932;
+        --danger: #FFB4AB;
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100%;
+    }
+
+    button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 12px 14px calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 820px) {
+      .app-shell {
+        padding-left: 112px;
+        padding-right: 24px;
+        padding-bottom: 40px;
+        max-width: 860px;
+      }
+    }
+
+    h1, h2, h3, .serif { font-family: var(--font-display); margin: 0; letter-spacing: -0.02em; }
+    h1 { font-size: 1.75rem; font-weight: 600; line-height: 1.18; }
+    h2 { font-size: 1.32rem; font-weight: 600; line-height: 1.25; }
+    h3 { font-size: 1.08rem; font-weight: 600; line-height: 1.3; }
+    .muted { color: var(--ink-secondary); }
+    .small { font-size: 0.8rem; }
+    .xs { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--outline-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .hero-card { border-radius: var(--radius-xl); box-shadow: var(--shadow-md); margin-bottom: 16px; }
+
+    .hero-banner {
+      position: relative;
+      padding: 18px 18px 16px;
+      min-height: 152px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-banner.week-bg {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(250, 239, 216, 0.28), transparent 45%),
+        linear-gradient(135deg, #214E3E 0%, #2E6B56 52%, #C85F3B 130%);
+    }
+    .hero-banner.grocery-bg {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(220, 235, 228, 0.24), transparent 48%),
+        linear-gradient(135deg, #245745 0%, #3B7A4E 60%, #9E7030 135%);
+    }
+    .hero-banner.sport-bg {
+      background:
+        radial-gradient(circle at 82% 24%, rgba(240, 154, 122, 0.30), transparent 48%),
+        linear-gradient(135deg, #1F473A 0%, #3C6E91 70%, #2E6B56 130%);
+    }
+
+    .hero-pattern {
+      position: absolute;
+      right: -18px;
+      bottom: -18px;
+      width: 150px;
+      height: 150px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .hero-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+
+    .portion-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #1E2923;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+    }
+    .portion-pill:active { transform: scale(0.96); }
+
+    .portion-pill-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      min-height: 44px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-pill {
+      background: var(--surface-variant);
+      color: var(--ink-secondary);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 15px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-lg { min-height: 54px; font-size: 1rem; border-radius: 16px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--outline); color: var(--ink); }
+    .btn-soft { background: var(--surface-variant); color: var(--ink); }
+    .btn-danger-text { color: var(--danger); padding: 0 10px; min-height: 44px; }
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { color: #0A3023; }
+      .btn-secondary { color: #4D1A09; }
+    }
+
+    .icon-btn {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--surface-variant); }
+
+    .spin-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface-variant);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spinning svg { animation: spin 0.55s linear infinite; }
+
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .section-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 6px 2px 2px; gap: 10px; }
+
+    .day-card { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .day-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .day-identity { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .day-badge {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+    }
+    .day-badge.quick { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .day-badge.elaborate { background: var(--primary-container); color: var(--on-primary-container); }
+
+    .sport-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.74rem; font-weight: 600; color: var(--primary); margin-top: 2px;
+    }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mode-btn {
+      min-height: 46px; border-radius: 12px; background: var(--surface-variant);
+      color: var(--ink-secondary); font-size: 0.82rem; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px;
+    }
+    .mode-btn.active { background: var(--primary); color: #fff; }
+    @media (prefers-color-scheme: dark) { .mode-btn.active { color: #0A3023; } }
+
+    .meal-slot {
+      display: flex; align-items: center; gap: 12px; background: var(--surface-low);
+      border: 1px solid var(--outline-light); border-radius: 14px; padding: 12px; cursor: pointer;
+    }
+    .meal-slot:hover { border-color: var(--outline); }
+
+    .meal-icon-box {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--primary-container); color: var(--on-primary-container);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .meal-icon-box.quick { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .meal-info { flex: 1; min-width: 0; }
+    .meal-title {
+      font-weight: 700; font-size: 0.96rem; color: var(--ink); margin-bottom: 4px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    .badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .prep-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+    }
+    .prep-badge.quick { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .prep-badge.elaborate { background: var(--primary-container); color: var(--on-primary-container); }
+    .prep-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    .shared-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.74rem;
+      font-weight: 700;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .choose-link {
+      color: var(--primary); font-weight: 700; font-size: 0.84rem;
+      padding: 10px 8px; min-height: 44px; border-radius: 10px; flex-shrink: 0;
+    }
+    .choose-link:hover { background: var(--surface-variant); }
+
+    .input, .textarea {
+      width: 100%; border: 1px solid var(--outline); background: var(--surface);
+      border-radius: 14px; padding: 12px 14px; min-height: 48px; color: var(--ink);
+    }
+    .textarea { min-height: 104px; resize: vertical; line-height: 1.45; }
+    .search-wrap { position: relative; }
+    .search-wrap svg {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--ink-secondary); pointer-events: none;
+    }
+    .search-wrap .input { padding-left: 42px; }
+
+    .chips-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      min-height: 42px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--outline);
+      background: var(--surface); color: var(--ink-secondary); font-size: 0.82rem; font-weight: 600;
+      white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .chip.active { background: var(--primary-container); border-color: transparent; color: var(--on-primary-container); }
+
+    .progress-track { height: 9px; border-radius: 999px; background: var(--primary-container); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.28s ease; }
+
+    .aisle-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; }
+    .aisle-icon-wrap { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .aisle-count { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--ink-secondary); white-space: nowrap; }
+
+    .grocery-row {
+      display: flex; align-items: center; gap: 14px; min-height: 60px;
+      padding: 10px 14px 10px 16px; border-top: 1px solid var(--outline-light); cursor: pointer;
+    }
+    .grocery-row:active { background: var(--surface-variant); }
+    .checkbox-box {
+      width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--outline);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff;
+    }
+    .grocery-name { font-size: 0.96rem; font-weight: 500; }
+    .grocery-row.checked .grocery-name { text-decoration: line-through; opacity: 0.58; }
+    .qty-pill { background: var(--surface-variant); padding: 5px 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .grocery-row.checked .qty-pill { opacity: 0.55; }
+
+    .sport-card { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .sport-card.done { border-color: var(--primary); }
+    .sport-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .done-toggle {
+      min-height: 48px; border-radius: 14px; background: var(--surface-variant); color: var(--ink);
+      font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .done-toggle.checked { background: var(--primary); color: #fff; }
+    @media (prefers-color-scheme: dark) { .done-toggle.checked { color: #0A3023; } }
+
+    .empty-card { padding: 28px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .empty-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--primary-container); color: var(--primary); display: flex; align-items: center; justify-content: center; }
+
+    .url-import-box {
+      background: var(--primary-container);
+      border: 1px solid var(--outline-light);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .url-status { font-size: 0.8rem; font-weight: 600; }
+    .url-status.err { color: var(--danger); }
+    .url-status.ok { color: var(--primary); }
+
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface);
+      border-top: 1px solid var(--outline-light); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+      box-shadow: 0 -4px 18px rgba(30, 41, 35, 0.06);
+    }
+    @media (min-width: 820px) {
+      .bottom-nav {
+        top: 0; right: auto; width: 96px; grid-template-columns: 1fr; align-content: start;
+        gap: 8px; padding: 20px 8px; border-top: none; border-right: 1px solid var(--outline-light); box-shadow: none;
+      }
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      min-height: 54px; color: var(--ink-secondary); font-size: 0.72rem; font-weight: 600; border-radius: 14px;
+    }
+    .nav-pill { position: relative; width: 54px; height: 30px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+    .nav-item.active { color: var(--primary); }
+    .nav-item.active .nav-pill { background: var(--primary-container); color: var(--on-primary-container); }
+    .nav-badge {
+      position: absolute; top: -3px; right: 4px; min-width: 18px; height: 18px; padding: 0 5px;
+      border-radius: 999px; background: var(--secondary); color: #fff; font-size: 0.66rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(16, 22, 19, 0.55);
+      display: flex; align-items: flex-end; justify-content: center; z-index: 80; padding: 12px;
+    }
+    @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
+    .modal-panel {
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-radius: 26px; padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--ink-secondary); margin-bottom: 5px; }
+
+    .ing-preview-box {
+      background: var(--surface-low); border: 1px solid var(--outline-light);
+      border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .ing-row { display: flex; align-items: center; gap: 9px; padding: 4px 0; border-bottom: 1px solid var(--outline-light); }
+    .ing-row:last-child { border-bottom: none; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .step-line { font-size: 0.9rem; line-height: 1.5; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%); background: #1E2923; color: #FFFFFF; padding: 11px 18px;
+      border-radius: 14px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 100; max-width: calc(100vw - 32px); text-align: center;
+    }
+    @media (min-width: 820px) { .toast { bottom: 26px; left: calc(50% + 48px); } }
+    @media (prefers-color-scheme: dark) { .toast { background: #ECF1ED; color: #131A16; } }
+
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .note-box { background: var(--tertiary-container); color: var(--on-tertiary-container); padding: 11px 13px; border-radius: 13px; font-size: 0.86rem; }
+    .info-box { background: var(--primary-container); color: var(--on-primary-container); padding: 11px 13px; border-radius: 13px; font-size: 0.82rem; display: flex; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+  <main id="app" class="app-shell" aria-live="polite"></main>
+  <nav id="nav" class="bottom-nav" aria-label="Hoofdmenu"></nav>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'gezinsplan_web_v2';
+      const LEGACY_KEY = 'gezinsplan_web_v1';
+
+      const DAYS = [
+        { index: 0, full: 'Maandag', short: 'Ma', jsDay: 1 },
+        { index: 1, full: 'Dinsdag', short: 'Di', jsDay: 2 },
+        { index: 2, full: 'Woensdag', short: 'Wo', jsDay: 3 },
+        { index: 3, full: 'Donderdag', short: 'Do', jsDay: 4 },
+        { index: 4, full: 'Vrijdag', short: 'Vr', jsDay: 5 },
+        { index: 5, full: 'Zaterdag', short: 'Za', jsDay: 6 },
+        { index: 6, full: 'Zondag', short: 'Zo', jsDay: 0 }
+      ];
+
+      const AISLES = [
+        { id: 'PRODUCE', order: 0, label: 'Groente & Fruit', subtitle: 'Versafdeling', color: '#3B7A4E', icon: 'leaf' },
+        { id: 'DAIRY', order: 1, label: 'Koeling & Zuivel', subtitle: 'Melk, kaas & eieren', color: '#3C6E91', icon: 'egg' },
+        { id: 'PROTEIN', order: 2, label: 'Vlees, Vis & Vega', subtitle: 'Gekoelde eiwitten', color: '#B85443', icon: 'fish' },
+        { id: 'PANTRY', order: 3, label: 'Houdbaar & Kruiden', subtitle: 'Pasta, blik & olie', color: '#9E7030', icon: 'box' },
+        { id: 'BAKERY', order: 4, label: 'Bakkerij', subtitle: 'Brood & wraps', color: '#9B643E', icon: 'bread' },
+        { id: 'FROZEN', order: 5, label: 'Diepvries', subtitle: 'Diepvriesvak', color: '#497D8C', icon: 'snow' }
+      ];
+      const AISLE_MAP = Object.fromEntries(AISLES.map(a => [a.id, a]));
+      const QUICK_SPORTS = ['Voetbal', 'Zwemles', 'Hockey', 'Turnen', 'Hardlopen', 'Tennis'];
+
+      /* 8 kindvriendelijke voorbeeldrecepten met bewuste groente- & zuiveloverlap */
+      const STARTER_RECIPES = [
+        {
+          id: 'r1',
+          title: 'Snelle pasta pesto met kip & paprika',
+          prepMinutes: 15,
+          baseServings: 4,
+          sourceUrl: '',
+          notes: 'Favoriet op drukke sportdagen. Serveer de pesto eventueel apart voor de jongste.',
+          instructions: '1. Kook de penne beetgaar volgens de verpakking.\n2. Snijd de paprika in blokjes en halveer de cherrytomaten.\n3. Bak de kipfiletblokjes 5 minuten in olijfolie en voeg de paprika en tomaten toe.\n4. Roer de pesto en crème fraîche door de warme pasta en serveer met Parmezaan.',
+          ingredients: [
+            { name: 'Penne', amount: 350, unit: 'g', category: 'PANTRY' },
+            { name: 'Kipfiletblokjes', amount: 400, unit: 'g', category: 'PROTEIN' },
+            { name: 'Paprika', amount: 1, unit: 'stuk', category: 'PRODUCE' },
+            { name: 'Cherrytomaten', amount: 250, unit: 'g', category: 'PRODUCE' },
+            { name: 'Groene pesto', amount: 130, unit: 'g', category: 'PANTRY' },
+            { name: 'Crème fraîche', amount: 125, unit: 'g', category: 'DAIRY' },
+            { name: 'Geraspte Parmezaan', amount: 60, unit: 'g', category: 'DAIRY' },
+            { name: 'Olijfolie', amount: 2, unit: 'el', category: 'PANTRY' }
+          ]
+        },
+        {
+          id: 'r2',
+          title: 'Mexicaanse kip-wraps met paprika & maïs',
+          prepMinutes: 18,
+          baseServings: 4,
+          sourceUrl: '',
+          notes: 'Zet bakjes op tafel zodat iedereen zijn eigen wrap kan vullen.',
+          instructions: '1. Snijd de kipfilet en paprika in reepjes.\n2. Bak de kip met mild paprikapoeder in 6 minuten gaar en roerbak de paprika en uitgelekte maïs mee.\n3. Verwarm de wraps kort in een droge koekenpan.\n4. Vul de wraps met het kipmengsel, blokjes avocado, yoghurt en geraspte kaas.',
+          ingredients: [
+            { name: 'Volkoren wraps', amount: 8, unit: 'stuks', category: 'BAKERY' },
+            { name: 'Kipfilet', amount: 400, unit: 'g', category: 'PROTEIN' },
+            { name: 'Paprika', amount: 2, unit: 'stuks', category: 'PRODUCE' },
+            { name: 'Avocado', amount: 1, unit: 'stuk', category: 'PRODUCE' },
+            { name: 'Maïs uit blik', amount: 150, unit: 'g', category: 'PANTRY' },
+            { name: 'Geraspte kaas', amount: 100, unit: 'g', category: 'DAIRY' },
+            { name: 'Mild paprikapoeder', amount: 2, unit: 'tl', category: 'PANTRY' },
+            { name: 'Yoghurt', amount: 4, unit: 'el', category: 'DAIRY' }
+          ]
+        },
+        {
+          id: 'r3',
+          title: 'Romige zalm-roerbak met rijst & broccoli',
+          prepMinutes: 19,
+          baseServings: 4,
+          sourceUrl: '',
+          notes: 'Mild en zacht van smaak. Ook lekker met een scheutje ketjap voor de ouders.',
+          instructions: '1. Kook de zilvervliesrijst gaar.\n2. Snijd de broccoli in kleine roosjes en kook ze 4 minuten beetgaar.\n3. Bak de zalmblokjes met knoflook 3 minuten in wokolie.\n4. Voeg de broccoli, kookroom en ketjap toe, warm 2 minuten door en serveer met rijst.',
+          ingredients: [
+            { name: 'Zilvervliesrijst', amount: 300, unit: 'g', category: 'PANTRY' },
+            { name: 'Zalmfilet', amount: 400, unit: 'g', category: 'PROTEIN' },
+            { name: 'Broccoli', amount: 500, unit: 'g', category: 'PRODUCE' },
+            { name: 'Kookroom', amount: 200, unit: 'ml', category: 'DAIRY' },
+            { name: 'Ketjap manis', amount: 2, unit: 'el', category: 'PANTRY' },
+            { name: 'Knoflook', amount: 2, unit: 'tenen', category: 'PRODUCE' },
+            { name: 'Wokolie', amount: 2, unit: 'el', category: 'PANTRY' }
+          ]
+        },
+        {
+          id: 'r4',
+          title: "Snelle courgette-tomatensoep met tosti's",
+          prepMinutes: 18,
+          baseServings: 4,
+          sourceUrl: '',
+          notes: 'Een echte doordeweekse topper voor na het sporten.',
+          instructions: "1. Snipper de ui en snijd de courgette in blokjes.\n2. Fruit de ui met courgette 4 minuten in olijfolie.\n3. Voeg tomatenblokjes en 400 ml water met bouillonblokje toe en kook 10 minuten.\n4. Pureer glad, roer de crème fraîche erdoor en serveer met warme kaastosti's.",
+          ingredients: [
+            { name: 'Courgette', amount: 1, unit: 'stuk', category: 'PRODUCE' },
+            { name: 'Ui', amount: 1, unit: 'stuk', category: 'PRODUCE' },
+            { name: 'Tomatenblokjes', amount: 400, unit: 'g', category: 'PANTRY' },
+            { name: 'Groentebouillonblokje', amount: 1, unit: 'stuk', category: 'PANTRY' },
+            { name: 'Crème fraîche', amount: 125, unit: 'g', category: 'DAIRY' },
+            { name: 'Volkoren brood', amount: 8, unit: 'sneden', category: 'BAKERY' },
+            { name: 'Olijfolie', amount: 1, unit: 'el', category: 'PANTRY' }
+          ]
+        },
+        {
+          id: 'r5',
+          title: 'Mac & cheese ovenschotel met bloemkool',
+          prepMinutes: 35,
+          baseServings: 4,
+          sourceUrl: '',
+          notes: 'Met verstopte bloemkoolroosjes voor extra groente en een knapperig kaaskorstje.',
+          instructions: '1. Verwarm de oven voor op 200 °C.\n2. Kook de macaroni met de bloemkoolroosjes 7 minuten en giet af.\n3. Roer in een pan de kookroom met melk en geraspte kaas tot een gladde saus.\n4. Meng door de macaroni, bestrooi met paneermeel en bak 18 minuten goudbruin.',
+          ingredients: [
+            { name: 'Macaroni', amount: 350, unit: 'g', category: 'PANTRY' },
+            { name: 'Bloemkool', amount: 400, unit: 'g', category: 'PRODUCE' },
+            { name: 'Volle melk', amount: 250, unit: 'ml', category: 'DAIRY' },
+            { name: 'Kookroom', amount: 200, unit: 'ml', category: 'DAIRY' },
+            { name: 'Geraspte kaas', amount: 175, unit: 'g', category: 'DAIRY' },
+            { name: 'Paneermeel', amount: 3, unit: 'el', category: 'BAKERY' }
+          ]
+        },
+        {
+          id: 'r6',
+          title: 'Lasagne bolognese met courgette & wortel',
+          prepMinutes: 45,
+          baseServings: 4,
+          sourceUrl: '',
+          notes: 'Ideaal voor het weekend; de kinderen vinden de zachte saus heerlijk.',
+          instructions: '1. Verwarm de oven voor op 190 °C.\n2. Snipper de ui, rasp de wortel en snijd courgette en cherrytomaten klein.\n3. Rul het gehakt met ui, wortel en courgette; voeg tomatenblokjes, cherrytomaten en Italiaanse kruiden toe en sudder 10 minuten.\n4. Bouw laagjes lasagnebladen en saus, dek af met mozzarella en bak 25–30 minuten.',
+          ingredients: [
+            { name: 'Lasagnebladen', amount: 250, unit: 'g', category: 'PANTRY' },
+            { name: 'Rundergehakt', amount: 450, unit: 'g', category: 'PROTEIN' },
+            { name: 'Courgette', amount: 1, unit: 'stuk', category: 'PRODUCE' },
+            { name: 'Wortel', amount: 2, unit: 'stuks', category: 'PRODUCE' },
+            { name: 'Ui', amount: 1, unit: 'stuk', category: 'PRODUCE' },
+            { name: 'Cherrytomaten', amount: 200, unit: 'g', category: 'PRODUCE' },
+            { name: 'Tomatenblokjes', amount: 400, unit: 'g', category: 'PANTRY' },
+            { name: 'Mozzarella', amount: 125, unit: 'g', category: 'DAIRY' },
+            { name: 'Italiaanse kruiden', amount: 2, unit: 'tl', category: 'PANTRY' }
+          ]
+        },
+        {
+          id: 'r7',
+          title: 'Aardappel-ovenschotel met gehaktballetjes',
+          prepMinutes: 40,
+          baseServings: 4,
+          sourceUrl: '',
+          notes: 'Echt comfortfood voor koude dagen. Lekker met appelmoes erbij.',
+          instructions: '1. Verwarm de oven voor op 200 °C.\n2. Snijd de paprika in blokjes en meng met aardappelschijfjes en gehaktballetjes in een ovenschaal.\n3. Schenk de kookroom erover en bestrooi royaal met geraspte kaas.\n4. Bak 28–30 minuten tot de balletjes gaar zijn en de bovenkant goudbruin kleurt.',
+          ingredients: [
+            { name: 'Voorgekookte aardappelschijfjes', amount: 700, unit: 'g', category: 'PRODUCE' },
+            { name: 'Mini gehaktballetjes', amount: 400, unit: 'g', category: 'PROTEIN' },
+            { name: 'Paprika', amount: 1, unit: 'stuk', category: 'PRODUCE' },
+            { name: 'Kookroom', amount: 200, unit: 'ml', category: 'DAIRY' },
+            { name: 'Geraspte kaas', amount: 100, unit: 'g', category: 'DAIRY' },
+            { name: 'Appelmoes', amount: 1, unit: 'pot', category: 'PANTRY' }
+          ]
+        },
+        {
+          id: 'r8',
+          title: 'Krieltjesplaat met broccoli, bloemkool & kip',
+          prepMinutes: 30,
+          baseServings: 4,
+          sourceUrl: '',
+          notes: 'Alles samen op één bakplaat, dus bijna geen afwas!',
+          instructions: '1. Verwarm de oven voor op 200 °C.\n2. Verdeel krieltjes, broccoliroosjes, bloemkool, wortelplakjes en kipfiletblokjes over een bakplaat.\n3. Schep om met olijfolie, mild paprikapoeder en een snuf zout.\n4. Rooster 25 minuten en serveer met een frisse yoghurt-knoflookdip.',
+          ingredients: [
+            { name: 'Krieltjes', amount: 600, unit: 'g', category: 'PRODUCE' },
+            { name: 'Broccoli', amount: 300, unit: 'g', category: 'PRODUCE' },
+            { name: 'Bloemkool', amount: 300, unit: 'g', category: 'PRODUCE' },
+            { name: 'Wortel', amount: 2, unit: 'stuks', category: 'PRODUCE' },
+            { name: 'Kipfiletblokjes', amount: 400, unit: 'g', category: 'PROTEIN' },
+            { name: 'Yoghurt', amount: 150, unit: 'g', category: 'DAIRY' },
+            { name: 'Knoflook', amount: 1, unit: 'teen', category: 'PRODUCE' },
+            { name: 'Olijfolie', amount: 2, unit: 'el', category: 'PANTRY' }
+          ]
+        }
+      ];
+
+      /* Smart Fresh Ingredient Overlap Optimizer */
+      const FRESH_ALIASES = [
+        ['paprika', 'paprika'], ['bloemkool', 'bloemkool'], ['broccoli', 'broccoli'],
+        ['courgette', 'courgette'], ['cherrytomaten', 'cherrytomaten'], ['cherrytomaat', 'cherrytomaten'],
+        ['tomaat', 'tomaat'], ['wortel', 'wortel'], ['ui', 'ui'], ['knoflook', 'knoflook'],
+        ['kookroom', 'kookroom'], ['crème fraîche', 'crème fraîche'], ['creme fraiche', 'crème fraîche'],
+        ['geraspte kaas', 'geraspte kaas'], ['yoghurt', 'yoghurt'], ['mozzarella', 'mozzarella'],
+        ['spinazie', 'spinazie'], ['champignon', 'champignons'], ['prei', 'prei'],
+        ['komkommer', 'komkommer'], ['avocado', 'avocado'], ['melk', 'melk']
+      ];
+
+      function canonicalFreshKey(rawName) {
+        const lower = String(rawName || '').trim().toLowerCase();
+        if (!lower || lower.includes('aardappel') || lower.includes('krieltje') || lower.includes('parmezaan') || lower.includes('roomboter')) {
+          return null;
+        }
+        for (const [token, label] of FRESH_ALIASES) {
+          if (lower.includes(token)) return label;
+        }
+        const cleaned = lower.replace(/\b(verse|vers|kleine|grote|biologische|bio|voorgesneden)\b/g, '').trim();
+        return cleaned.length >= 3 && cleaned.length <= 22 ? cleaned : null;
+      }
+
+      function shareableFreshKeys(recipe) {
+        if (!recipe || !Array.isArray(recipe.ingredients)) return new Set();
+        const set = new Set();
+        recipe.ingredients.forEach(ing => {
+          if (ing.category === 'PRODUCE' || ing.category === 'DAIRY') {
+            const k = canonicalFreshKey(ing.name);
+            if (k) set.add(k);
+          }
+        });
+        return set;
+      }
+
+      function computeSharedFreshByDay(weekPlan, recipes) {
+        const byId = Object.fromEntries(recipes.map(r => [r.id, r]));
+        const daySets = [];
+        const globalCounts = {};
+        weekPlan.forEach(plan => {
+          const rec = byId[plan.recipeId];
+          if (!rec) return;
+          const set = shareableFreshKeys(rec);
+          daySets.push({ dayIndex: plan.dayIndex, set });
+          set.forEach(k => { globalCounts[k] = (globalCounts[k] || 0) + 1; });
+        });
+        const map = {};
+        daySets.forEach(({ dayIndex, set }) => {
+          map[dayIndex] = Array.from(set)
+            .filter(k => (globalCounts[k] || 0) >= 2)
+            .sort((a, b) => (globalCounts[b] - globalCounts[a]) || a.localeCompare(b, 'nl'))
+            .slice(0, 3);
+        });
+        return map;
+      }
+
+      function optimizeWeekPlan(recipes, modes) {
+        if (!recipes.length) return modes.map((mode, idx) => ({ dayIndex: idx, mode, recipeId: null }));
+        const chosen = [];
+        const result = [];
+        const ingCounts = {};
+        const usage = {};
+
+        modes.forEach((mode, dayIndex) => {
+          let pool = recipes.filter(r => mode === 'QUICK' ? r.prepMinutes <= 20 : r.prepMinutes > 20);
+          if (!pool.length) pool = recipes;
+
+          let pick;
+          if (!chosen.length) {
+            pick = pool[Math.floor(Math.random() * pool.length)];
+          } else {
+            const lastId = chosen[chosen.length - 1].id;
+            const scored = pool.map(cand => {
+              const keys = shareableFreshKeys(cand);
+              let shared = 0;
+              keys.forEach(k => { if ((ingCounts[k] || 0) >= 1 && (ingCounts[k] || 0) <= 2) shared++; });
+              const overlapBonus = shared === 0 ? 0 : shared === 1 ? 1.8 : shared === 2 ? 2.4 : 2.1;
+              const repeatPenalty = cand.id === lastId ? -5.0 : (usage[cand.id] ? -3.2 * usage[cand.id] : 0);
+              const jitter = Math.random() * 2.6;
+              return { cand, score: overlapBonus + repeatPenalty + jitter };
+            }).sort((a, b) => b.score - a.score);
+            pick = (scored.length >= 2 && Math.random() < 0.35) ? scored[1].cand : scored[0].cand;
+          }
+
+          chosen.push(pick);
+          usage[pick.id] = (usage[pick.id] || 0) + 1;
+          shareableFreshKeys(pick).forEach(k => { ingCounts[k] = (ingCounts[k] || 0) + 1; });
+          result.push({ dayIndex, mode, recipeId: pick.id });
+        });
+        return result;
+      }
+
+      function pickSmartDayCandidate(recipes, mode, excludeId, otherRecipes) {
+        if (!recipes.length) return null;
+        let pool = recipes.filter(r => mode === 'QUICK' ? r.prepMinutes <= 20 : r.prepMinutes > 20);
+        if (!pool.length) pool = recipes;
+        let filtered = pool.filter(r => r.id !== excludeId);
+        if (!filtered.length) filtered = pool;
+
+        const weekCounts = {};
+        const usedIds = {};
+        otherRecipes.forEach(r => {
+          usedIds[r.id] = (usedIds[r.id] || 0) + 1;
+          shareableFreshKeys(r).forEach(k => { weekCounts[k] = (weekCounts[k] || 0) + 1; });
+        });
+
+        const scored = filtered.map(cand => {
+          let shared = 0;
+          shareableFreshKeys(cand).forEach(k => { if ((weekCounts[k] || 0) >= 1) shared++; });
+          const bonus = Math.min(2, shared) * 1.4;
+          const dupPenalty = (usedIds[cand.id] || 0) * -2.2;
+          return { cand, score: bonus + dupPenalty + Math.random() * 2.5 };
+        }).sort((a, b) => b.score - a.score);
+
+        return (scored.length >= 2 && Math.random() < 0.4) ? scored[1].cand : scored[0].cand;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.recipes) && Array.isArray(parsed.weekPlan)) {
+              return {
+                portionTarget: parsed.portionTarget === 4 ? 4 : 3.5,
+                recipes: parsed.recipes,
+                weekPlan: parsed.weekPlan,
+                checkedGroceries: parsed.checkedGroceries || {},
+                customGroceries: Array.isArray(parsed.customGroceries) ? parsed.customGroceries : [],
+                sportEvents: Array.isArray(parsed.sportEvents) ? parsed.sportEvents : []
+              };
+            }
+          }
+          // Preserve custom sports/groceries if upgrading from v1
+          const oldRaw = localStorage.getItem(LEGACY_KEY);
+          const old = oldRaw ? JSON.parse(oldRaw) : null;
+          const recipes = JSON.parse(JSON.stringify(STARTER_RECIPES));
+          const defaultModes = ['QUICK', 'QUICK', 'ELABORATE', 'QUICK', 'QUICK', 'ELABORATE', 'ELABORATE'];
+          return {
+            portionTarget: old && old.portionTarget === 4 ? 4 : 3.5,
+            recipes,
+            weekPlan: optimizeWeekPlan(recipes, defaultModes),
+            checkedGroceries: {},
+            customGroceries: old && Array.isArray(old.customGroceries) ? old.customGroceries : [],
+            sportEvents: old && Array.isArray(old.sportEvents) ? old.sportEvents : []
+          };
+        } catch (e) {
+          const recipes = JSON.parse(JSON.stringify(STARTER_RECIPES));
+          const defaultModes = ['QUICK', 'QUICK', 'ELABORATE', 'QUICK', 'QUICK', 'ELABORATE', 'ELABORATE'];
+          return {
+            portionTarget: 3.5,
+            recipes,
+            weekPlan: optimizeWeekPlan(recipes, defaultModes),
+            checkedGroceries: {},
+            customGroceries: [],
+            sportEvents: []
+          };
+        }
+      }
+
+      let state = loadState();
+      let activeTab = 'week';
+      let recipeSearch = '';
+      let recipeFilter = 'ALL';
+      let spinningAll = false;
+      let spinningDay = null;
+      let toastTimer = null;
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function uid(prefix) {
+        return prefix + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function portionLabel(val) { return val === 3.5 ? '3,5 porties' : '4 porties'; }
+
+      function svgIcon(name, size = 20) {
+        const paths = {
+          calendar: '<rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+          book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+          basket: '<path d="M5 11h14l-1.5 9h-11z"/><path d="M8 11l4-7 4 7"/>',
+          run: '<circle cx="15" cy="4" r="2"/><path d="M7 21l3-6 4 2 2 4"/><path d="M5 12l4-2 4 2 4-3"/><path d="M11 10l2 5"/>',
+          dice: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>',
+          refresh: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>',
+          bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+          pot: '<path d="M4 11h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><line x1="2" y1="11" x2="22" y2="11"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+          utensils: '<path d="M3 2v7a3 3 0 0 0 6 0V2"/><line x1="6" y1="2" x2="6" y2="22"/><path d="M18 2c-2.5 0-4 3-4 7h4v13"/>',
+          plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+          search: '<circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/>',
+          trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/>',
+          check: '<polyline points="20 6 9 17 4 12"/>',
+          close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+          sparkle: '<path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/>',
+          link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+          download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+          bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+          edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+          clock: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>',
+          groups: '<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.2"/><path d="M16 19a5 5 0 0 1 5-4"/>',
+          leaf: '<path d="M11 20A7 7 0 0 1 4 13C4 7 10 3 20 3c0 10-4 17-9 17z"/><path d="M4 20c3-4 6-7 10-9"/>',
+          egg: '<path d="M12 21c-4 0-7-3.5-7-8 0-4.5 3.5-10 7-10s7 5.5 7 10c0 4.5-3 8-7 8z"/>',
+          fish: '<path d="M2 12s4-6 10-6c4 0 7 3 10 6-3 3-6 6-10 6-6 0-10-6-10-6z"/><circle cx="15" cy="11" r="1" fill="currentColor"/>',
+          box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+          bread: '<path d="M5 10a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/>',
+          snow: '<path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>',
+          circle: '<circle cx="12" cy="12" r="9"/>',
+          checkCircle: '<circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 16 9.5"/>',
+          external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'
+        };
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
+      }
+
+      function showToast(msg) {
+        const root = document.getElementById('toast-root');
+        root.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { root.innerHTML = ''; }, 2600);
+      }
+
+      function formatScaledAmount(amount, unit) {
+        if (!amount || amount <= 0) return (unit || '').trim();
+        let u = (unit || '').trim().toLowerCase();
+        let val = amount;
+        if (u === 'g' && val >= 1000) { val /= 1000; u = 'kg'; }
+        if (u === 'ml' && val >= 1000) { val /= 1000; u = 'l'; }
+        let numStr;
+        if (u === 'g' || u === 'gr' || u === 'ml') {
+          numStr = String(val >= 100 ? Math.round(val / 5) * 5 : Math.round(val));
+        } else if (u === 'kg' || u === 'l') {
+          const r = Math.round(val * 100) / 100;
+          numStr = Math.abs(r - Math.round(r)) < 0.01 ? String(Math.round(r)) : r.toFixed(2).replace('.', ',').replace(/0+$/, '').replace(/,$/, '');
+        } else {
+          const r = Math.round(val * 2) / 2;
+          if (Math.abs(r - Math.round(r)) < 0.01) numStr = String(Math.round(r));
+          else if (Math.abs((r % 1) - 0.5) < 0.01) numStr = Math.floor(r) === 0 ? '½' : Math.floor(r) + '½';
+          else numStr = r.toFixed(1).replace('.', ',');
+        }
+        return u ? `${numStr} ${u}` : numStr;
+      }
+
+      function normalizeForSum(amount, rawUnit) {
+        const u = (rawUnit || '').trim().toLowerCase();
+        if (u === 'kg' || u === 'kilo') return { amount: amount * 1000, unit: 'g' };
+        if (u === 'gr' || u === 'gram') return { amount, unit: 'g' };
+        if (u === 'l' || u === 'liter') return { amount: amount * 1000, unit: 'ml' };
+        if (u === 'dl') return { amount: amount * 100, unit: 'ml' };
+        if (u === 'cl') return { amount: amount * 10, unit: 'ml' };
+        if (u === 'stuk' || u === 'st') return { amount, unit: 'stuks' };
+        return { amount, unit: u };
+      }
+
+      const KNOWN_UNITS = new Set([
+        'g','gr','gram','kg','kilo','ml','cl','dl','l','liter',
+        'el','eetlepel','eetlepels','tl','theelepel','theelepels',
+        'stuk','stuks','st','teen','tenen','blik','blikken','blikje','blikjes',
+        'pot','potje','zak','zakje','bak','bakje','bos','bosje','takje','takjes',
+        'snuf','snufje','plak','plakken','plakje','plakjes','hand','handje','handvol',
+        'krop','bol','pak','pakje','fles','snede','sneden'
+      ]);
+
+      function normalizeUnit(u) {
+        if (u === 'gr' || u === 'gram') return 'g';
+        if (u === 'kilo') return 'kg';
+        if (u === 'liter') return 'l';
+        if (u === 'eetlepel' || u === 'eetlepels') return 'el';
+        if (u === 'theelepel' || u === 'theelepels') return 'tl';
+        if (u === 'st') return 'stuks';
+        return u;
+      }
+
+      function categorizeIngredient(name) {
+        const n = name.toLowerCase();
+        if (['diepvries','ijs ','ijsje','frambozen','bosbessen','doperwten','spinazie a la'].some(k => n.includes(k))) return 'FROZEN';
+        if (['tomaat','tomaten','paprika','ui','uien','knoflook','wortel','broccoli','bloemkool','courgette','aubergine','avocado','komkommer','sla','spinazie','champignon','aardappel','krieltje','prei','appel','banaan','citroen','limoen','basilicum','peterselie','bieslook','gember','boontjes','sperziebon','witlof','andijvie','boerenkool','rucola','radijs','selderij','groente'].some(k => n.includes(k))) return 'PRODUCE';
+        if (['kip','gehakt','vlees','bacon','spek','worst','ham','biefstuk','zalm','vis','tonijn','garnaal','garnalen','kabeljauw','makreel','tofu','tempeh','vega','falafel','burger','balletje','shoarma'].some(k => n.includes(k))) return 'PROTEIN';
+        if (['melk','kaas','parmezaan','mozzarella','yoghurt','kwark','boter','room','crème fraîche','creme fraiche','ei','eieren','zuivel','feta','ricotta','hummus'].some(k => n.includes(k))) return 'DAIRY';
+        if (['brood','wrap','wraps','tortilla','pita','baguette','stokbrood','bolletje','croissant','paneermeel','focaccia','naan','cracker','beschuit'].some(k => n.includes(k))) return 'BAKERY';
+        return 'PANTRY';
+      }
+
+      function parseFraction(tok) {
+        if (tok === '½') return 0.5;
+        if (tok === '¼') return 0.25;
+        if (tok === '¾') return 0.75;
+        if (tok.includes('/')) {
+          const [a, b] = tok.split('/').map(Number);
+          return b ? a / b : null;
+        }
+        const v = parseFloat(tok.replace(',', '.'));
+        return isNaN(v) ? null : v;
+      }
+
+      function capFirst(s) { s = (s || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+      function parseIngredientLine(line) {
+        const m = String(line || '').match(/^\s*[-•*☐✓]?\s*(\d+(?:[.,]\d+)?|\d+\/\d+|½|¼|¾)\s*([a-zA-Zéëïöü]+)?\s+(.+)$/);
+        if (!m) return null;
+        const amount = parseFraction(m[1]);
+        if (amount == null) return null;
+        const second = (m[2] || '').trim();
+        const rest = (m[3] || '').trim();
+        let unit = 'stuks', name = '';
+        if (second && KNOWN_UNITS.has(second.toLowerCase())) {
+          unit = normalizeUnit(second.toLowerCase());
+          name = rest;
+        } else {
+          name = [second, rest].filter(Boolean).join(' ');
+        }
+        name = capFirst(name.replace(/[.,;]+$/, ''));
+        if (!name) return null;
+        return { name, amount, unit: unit === 'stuks' && amount === 1 ? 'stuk' : unit, category: categorizeIngredient(name) };
+      }
+
+      function parseRecipeText(rawInput) {
+        const lines = String(rawInput || '').replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+        if (!lines.length) return { title: 'Nieuw gezinsrecept', prepMinutes: 25, baseServings: 4, sourceUrl: '', instructions: '', ingredients: [] };
+
+        const isUrl = l => /^(https?:\/\/|www\.)/i.test(l);
+        const urlLine = lines.find(isUrl) || '';
+        const nonUrl = lines.filter(l => !isUrl(l));
+        const full = lines.join('\n');
+
+        let prepMinutes = 25;
+        const mMin = full.match(/(\d{1,3})\s*(?:minuten|min\.?|m\b)/i);
+        const mHr = full.match(/(\d{1,2})\s*(?:uur|u\b)/i);
+        if (mMin) prepMinutes = Math.min(240, Math.max(5, parseInt(mMin[1], 10)));
+        else if (mHr) prepMinutes = Math.min(240, Math.max(15, parseInt(mHr[1], 10) * 60));
+
+        let baseServings = 4;
+        const mServ = full.match(/(\d+(?:[.,]\d+)?)\s*(?:personen|pers\.?|porties|portie)/i);
+        if (mServ) {
+          const v = parseFloat(mServ[1].replace(',', '.'));
+          if (v >= 1 && v <= 12) baseServings = v;
+        }
+
+        let title = '';
+        const ingredients = [];
+        const stepLines = [];
+        let inSteps = false;
+
+        for (const line of nonUrl) {
+          const lower = line.toLowerCase();
+          if (lower.startsWith('bereiding') || lower.startsWith('werkwijze') || lower.startsWith('instructies')) {
+            inSteps = true;
+            continue;
+          }
+          if (['ingrediënten','ingredienten','ingrediënten:','ingredienten:'].includes(lower) ||
+              lower.startsWith('bereidingstijd') || lower.startsWith('tijd:') || lower.startsWith('aantal personen') || lower.startsWith('porties:')) {
+            continue;
+          }
+          if (inSteps || /^\d+[.)]\s+/.test(lower)) {
+            stepLines.push(line);
+            continue;
+          }
+          const parsedIng = parseIngredientLine(line);
+          if (parsedIng) {
+            ingredients.push(parsedIng);
+          } else if (!title) {
+            title = capFirst(line.replace(/^#+/, '').replace(/:+$/, ''));
+          } else if (line.length >= 2 && line.length <= 65 && !lower.startsWith('stap')) {
+            ingredients.push({ name: capFirst(line.replace(/^[-•*]\s*/, '')), amount: 1, unit: 'stuk', category: categorizeIngredient(line) });
+          } else if (line.length > 65) {
+            stepLines.push(line);
+          }
+        }
+
+        if (!title && urlLine) {
+          try {
+            const u = new URL(urlLine.startsWith('www.') ? 'https://' + urlLine : urlLine);
+            const segs = u.pathname.split('/').filter(Boolean);
+            const best = [...segs].reverse().find(s => s.includes('-') && s.length > 5 && !/^\d+$/.test(s)) || segs[segs.length - 1] || 'Geïmporteerd recept';
+            title = capFirst(best.replace(/\.(html?|php)$/i, '').replace(/^[rR]-?[a-zA-Z0-9]{4,}-/, '').replace(/[-_]/g, ' '));
+          } catch (e) { title = 'Geïmporteerd recept'; }
+        }
+        return { title: title || 'Nieuw gezinsrecept', prepMinutes, baseServings, sourceUrl: urlLine, instructions: stepLines.join('\n'), ingredients };
+      }
+
+      /* Website URL Schema.org JSON-LD Import via api.allorigins.win CORS proxy */
+      function decodeHtml(str) {
+        const el = document.createElement('textarea');
+        el.innerHTML = String(str || '').replace(/<[^>]+>/g, '');
+        return el.value.trim();
+      }
+
+      function parseIsoDurationMinutes(raw) {
+        if (!raw) return null;
+        const m = String(raw).match(/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?/i);
+        if (!m) return null;
+        const total = (parseInt(m[1] || 0, 10) * 1440) + (parseInt(m[2] || 0, 10) * 60) + parseInt(m[3] || 0, 10);
+        return total > 0 ? total : null;
+      }
+
+      function findRecipeJsonLd(node) {
+        if (!node) return null;
+        if (Array.isArray(node)) {
+          for (const item of node) {
+            const found = findRecipeJsonLd(item);
+            if (found) return found;
+          }
+          return null;
+        }
+        if (typeof node === 'object') {
+          const t = node['@type'];
+          const types = Array.isArray(t) ? t : [t];
+          if (types.some(x => typeof x === 'string' && (x.toLowerCase() === 'recipe' || x.toLowerCase().endsWith('/recipe')))) {
+            return node;
+          }
+          if (node['@graph']) {
+            const found = findRecipeJsonLd(node['@graph']);
+            if (found) return found;
+          }
+          if (node.mainEntity) {
+            const found = findRecipeJsonLd(node.mainEntity);
+            if (found) return found;
+          }
+        }
+        return null;
+      }
+
+      async function importRecipeFromUrl(rawUrl) {
+        let url = String(rawUrl || '').trim();
+        if (!url) throw new Error('Vul eerst een website-link (URL) in.');
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+
+        const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent(url);
+        const res = await fetch(proxyUrl);
+        if (!res.ok) throw new Error('Kon de pagina niet ophalen via proxy. Plak de recepttekst hieronder als fallback.');
+        const data = await res.json();
+        const html = data && data.contents ? data.contents : '';
+        if (!html) throw new Error('Leeg antwoord van website. Plak de recepttekst hieronder als fallback.');
+
+        const scriptRegex = /<script[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+        let match;
+        let recipeJson = null;
+        while ((match = scriptRegex.exec(html)) !== null) {
+          try {
+            const parsed = JSON.parse(match[1].trim());
+            recipeJson = findRecipeJsonLd(parsed);
+            if (recipeJson) break;
+          } catch (e) { /* skip invalid block */ }
+        }
+
+        if (!recipeJson) {
+          throw new Error('Geen Schema.org receptdata gevonden op deze pagina. Plak de recepttekst hieronder als fallback.');
+        }
+
+        const totalMin = parseIsoDurationMinutes(recipeJson.totalTime) ||
+          ((parseIsoDurationMinutes(recipeJson.prepTime) || 0) + (parseIsoDurationMinutes(recipeJson.cookTime) || 0)) || 25;
+
+        let baseServings = 4;
+        const rawYield = Array.isArray(recipeJson.recipeYield) ? recipeJson.recipeYield.join(' ') : String(recipeJson.recipeYield || '');
+        const ym = rawYield.match(/(\d+(?:[.,]\d+)?)/);
+        if (ym) {
+          const yv = parseFloat(ym[1].replace(',', '.'));
+          if (yv >= 1 && yv <= 12) baseServings = yv;
+        }
+
+        const ingredients = (Array.isArray(recipeJson.recipeIngredient) ? recipeJson.recipeIngredient : [])
+          .map(line => decodeHtml(line))
+          .filter(Boolean)
+          .map(line => parseIngredientLine(line) || { name: capFirst(line), amount: 1, unit: 'stuk', category: categorizeIngredient(line) });
+
+        const steps = [];
+        const collectSteps = node => {
+          if (!node) return;
+          if (typeof node === 'string') { const c = decodeHtml(node); if (c) steps.push(c); }
+          else if (Array.isArray(node)) node.forEach(collectSteps);
+          else if (typeof node === 'object') {
+            if (node.text) { const c = decodeHtml(node.text); if (c) steps.push(c); }
+            else if (node.itemListElement) {
+              if (node.name) steps.push(decodeHtml(node.name));
+              collectSteps(node.itemListElement);
+            }
+          }
+        };
+        collectSteps(recipeJson.recipeInstructions);
+
+        return {
+          title: decodeHtml(recipeJson.name) || 'Geïmporteerd recept',
+          prepMinutes: Math.min(240, Math.max(5, totalMin)),
+          baseServings,
+          sourceUrl: url,
+          instructions: steps.map((s, i) => /^\d+[.)]\s/.test(s) ? s : `${i + 1}. ${s}`).join('\n'),
+          ingredients
+        };
+      }
+
+      /* Grocery Aggregator */
+      function buildGroceryList() {
+        const byId = Object.fromEntries(state.recipes.map(r => [r.id, r]));
+        const buckets = new Map();
+        state.weekPlan.forEach(plan => {
+          const recipe = byId[plan.recipeId];
+          if (!recipe) return;
+          const dayShort = DAYS[plan.dayIndex].short;
+          const factor = state.portionTarget / (recipe.baseServings > 0 ? recipe.baseServings : 4);
+          recipe.ingredients.forEach(ing => {
+            const norm = normalizeForSum(ing.amount * factor, ing.unit);
+            const key = ing.name.trim().toLowerCase() + '|' + norm.unit;
+            if (buckets.has(key)) {
+              const b = buckets.get(key);
+              b.amount += norm.amount;
+              if (!b.sources.includes(dayShort)) b.sources.push(dayShort);
+            } else {
+              buckets.set(key, { key, name: capFirst(ing.name), amount: norm.amount, unit: norm.unit, category: ing.category || 'PANTRY', sources: [dayShort], isCustom: false });
+            }
+          });
+        });
+
+        const list = Array.from(buckets.values()).map(b => ({
+          key: b.key, name: b.name, displayQty: formatScaledAmount(b.amount, b.unit),
+          category: b.category, sources: b.sources, isChecked: !!state.checkedGroceries[b.key], isCustom: false
+        }));
+        state.customGroceries.forEach(c => {
+          list.push({ key: 'custom_' + c.id, customId: c.id, name: c.name, displayQty: c.qty || '1x', category: c.category || 'PRODUCE', sources: [], isChecked: !!c.isChecked, isCustom: true });
+        });
+        list.sort((a, b) => {
+          const oa = (AISLE_MAP[a.category] || AISLES[3]).order;
+          const ob = (AISLE_MAP[b.category] || AISLES[3]).order;
+          if (oa !== ob) return oa - ob;
+          if (a.isChecked !== b.isChecked) return a.isChecked ? 1 : -1;
+          return a.name.toLowerCase().localeCompare(b.name.toLowerCase(), 'nl');
+        });
+        return list;
+      }
+
+      /* Google Calendar URL */
+      function buildGoogleCalendarUrl(ev) {
+        const day = DAYS[ev.dayIndex] || DAYS[0];
+        const parts = String(ev.timeText || '17:00').replace('.', ':').match(/(\d{1,2}):(\d{2})/);
+        const hour = parts ? Math.min(23, Math.max(0, parseInt(parts[1], 10))) : 17;
+        const minute = parts ? Math.min(59, Math.max(0, parseInt(parts[2], 10))) : 0;
+        const now = new Date();
+        const start = new Date(now);
+        let ahead = (day.jsDay - now.getDay() + 7) % 7;
+        start.setHours(hour, minute, 0, 0);
+        if (ahead === 0 && start.getTime() < now.getTime()) ahead = 7;
+        start.setDate(start.getDate() + ahead);
+        const end = new Date(start.getTime() + Math.max(15, ev.durationMinutes || 60) * 60000);
+        const pad = n => String(n).padStart(2, '0');
+        const fmt = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+        const params = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: `${ev.sport} - ${ev.who}`,
+          dates: `${fmt(start)}/${fmt(end)}`,
+          details: `Wekelijks sportmoment via Gezinsplan.${ev.reminderMinutes > 0 ? '\nTip: stel melding ' + ev.reminderMinutes + ' min vooraf in.' : ''}`,
+          location: ev.location || '',
+          recur: 'RRULE:FREQ=WEEKLY'
+        });
+        return 'https://calendar.google.com/calendar/render?' + params.toString();
+      }
+
+      /* Rendering */
+      function renderNav() {
+        const unchecked = buildGroceryList().filter(g => !g.isChecked).length;
+        const tabs = [
+          { id: 'week', label: 'Week', icon: 'calendar' },
+          { id: 'recipes', label: 'Recepten', icon: 'book' },
+          { id: 'groceries', label: 'Boodschappen', icon: 'basket', badge: unchecked },
+          { id: 'sports', label: 'Sport', icon: 'run' }
+        ];
+        document.getElementById('nav').innerHTML = tabs.map(t => `
+          <button class="nav-item ${activeTab === t.id ? 'active' : ''}" data-action="tab" data-tab="${t.id}">
+            <span class="nav-pill">${svgIcon(t.icon, 21)}${t.badge > 0 ? `<span class="nav-badge">${t.badge}</span>` : ''}</span>
+            <span>${t.label}</span>
+          </button>
+        `).join('');
+      }
+
+      function renderWeek() {
+        const byId = Object.fromEntries(state.recipes.map(r => [r.id, r]));
+        const sharedByDay = computeSharedFreshByDay(state.weekPlan, state.recipes);
+        const sharedDaysCount = Object.values(sharedByDay).filter(arr => arr.length > 0).length;
+        const quickDays = state.weekPlan.filter(p => p.mode === 'QUICK').length;
+        const sportsByDay = {};
+        state.sportEvents.forEach(s => { (sportsByDay[s.dayIndex] = sportsByDay[s.dayIndex] || []).push(s.sport); });
+
+        const dayCards = state.weekPlan.map(plan => {
+          const day = DAYS[plan.dayIndex];
+          const recipe = byId[plan.recipeId];
+          const isQuick = plan.mode === 'QUICK';
+          const sportsHere = sportsByDay[day.index] || [];
+          const sharedFresh = sharedByDay[day.index] || [];
+          const isSpinning = spinningAll || spinningDay === day.index;
+          return `
+            <div class="card day-card">
+              <div class="day-top">
+                <div class="day-identity">
+                  <div class="day-badge ${isQuick ? 'quick' : 'elaborate'}">${day.short}</div>
+                  <div style="min-width:0">
+                    <h3>${day.full}</h3>
+                    ${sportsHere.length ? `<div class="sport-tag">${svgIcon('run', 13)} Sport: ${esc(sportsHere.join(', '))}</div>` : ''}
+                  </div>
+                </div>
+                <button class="icon-btn ${isSpinning ? 'spinning' : ''}" data-action="spin-day" data-day="${day.index}" aria-label="Spin opnieuw voor ${day.full}">
+                  <span class="spin-circle">${svgIcon('refresh', 19)}</span>
+                </button>
+              </div>
+              <div class="mode-switch">
+                <button class="mode-btn ${isQuick ? 'active' : ''}" data-action="set-mode" data-day="${day.index}" data-mode="QUICK">${svgIcon('bolt', 15)} Snel (&lt; 20 min)</button>
+                <button class="mode-btn ${!isQuick ? 'active' : ''}" data-action="set-mode" data-day="${day.index}" data-mode="ELABORATE">${svgIcon('pot', 15)} Uitgebreid koken</button>
+              </div>
+              <div class="meal-slot" data-action="${recipe ? 'open-recipe' : 'pick-recipe'}" data-id="${recipe ? recipe.id : ''}" data-day="${day.index}">
+                ${recipe ? `
+                  <div class="meal-icon-box ${recipe.prepMinutes <= 20 ? 'quick' : ''}">${svgIcon('utensils', 19)}</div>
+                  <div class="meal-info">
+                    <div class="meal-title">${esc(recipe.title)}</div>
+                    <div class="badge-row">
+                      <span class="prep-badge ${recipe.prepMinutes <= 20 ? 'quick' : 'elaborate'}">${recipe.prepMinutes} min</span>
+                      <span class="small muted">${recipe.ingredients.length} ingrediënten</span>
+                    </div>
+                    ${sharedFresh.length ? `<div class="shared-badge">♻️ Deelt: ${esc(sharedFresh.join(', '))}</div>` : ''}
+                  </div>
+                  <button class="choose-link" data-action="pick-recipe" data-day="${day.index}">Kies</button>
+                ` : `<div class="muted" style="width:100%;text-align:center;padding:6px">Tik om een recept te kiezen of spin deze dag</div>`}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="card hero-card">
+            <div class="hero-banner week-bg">
+              <svg class="hero-pattern" viewBox="0 0 120 120" fill="none" stroke="white" stroke-width="5">
+                <circle cx="60" cy="60" r="46"/><path d="M35 62c0 16 11 26 25 26s25-10 25-26z"/><path d="M60 28c10 0 14 8 14 14-8 0-14-4-14-14z"/>
+              </svg>
+              <button class="portion-pill" data-action="toggle-portions">${svgIcon('groups', 16)} ${portionLabel(state.portionTarget)}</button>
+              <div class="xs" style="opacity:0.88">Gezinsplanner · 2 volw. &amp; 2 kids (7 &amp; 9)</div>
+              <h1 style="margin-top:3px">Weekmenu &amp; Spinner</h1>
+            </div>
+            <div class="hero-body">
+              <div class="stats-row">
+                <div class="stat-pill">${quickDays} snelle dagen</div>
+                <div class="stat-pill">${sharedDaysCount > 0 ? `♻️ ${sharedDaysCount} dagen delen` : `${state.recipes.length} recepten`}</div>
+              </div>
+              <button class="btn btn-secondary btn-lg btn-block ${spinningAll ? 'spinning' : ''}" data-action="spin-all" ${state.recipes.length ? '' : 'disabled'}>
+                ${svgIcon('dice', 21)} <span>${spinningAll ? 'Bezig met spinnen...' : 'Spin weekmenu'}</span>
+              </button>
+            </div>
+          </section>
+          <div class="section-header">
+            <div>
+              <h2>Maandag t/m zondag</h2>
+              <div class="small muted">Optimaliseert zacht op verse groente &amp; zuivel om verspilling te beperken</div>
+            </div>
+          </div>
+          <div class="stack" style="margin-top:10px">${dayCards}</div>
+        `;
+      }
+
+      function renderRecipes() {
+        const q = recipeSearch.trim().toLowerCase();
+        const filtered = state.recipes.filter(r => {
+          const matchFilter = recipeFilter === 'ALL' || (recipeFilter === 'QUICK' ? r.prepMinutes <= 20 : r.prepMinutes > 20);
+          const matchSearch = !q || r.title.toLowerCase().includes(q) || r.ingredients.some(i => i.name.toLowerCase().includes(q));
+          return matchFilter && matchSearch;
+        });
+
+        return `
+          <div class="stack" style="margin-top:6px">
+            <div class="row-between">
+              <div>
+                <h1>Recepten</h1>
+                <div class="small muted">${state.recipes.length} gezinsrecepten · schaalt mee</div>
+              </div>
+              <button class="portion-pill-inline" data-action="toggle-portions">${svgIcon('groups', 16)} ${portionLabel(state.portionTarget)}</button>
+            </div>
+            <button class="btn btn-primary btn-block" data-action="open-add-recipe">${svgIcon('plus', 19)} Nieuw recept (URL of tekst)</button>
+            <div class="search-wrap">${svgIcon('search', 18)}<input id="recipe-search" class="input" type="search" placeholder="Zoek op gerecht of ingrediënt..." value="${esc(recipeSearch)}" /></div>
+            <div class="chips-scroll">
+              <button class="chip ${recipeFilter === 'ALL' ? 'active' : ''}" data-action="recipe-filter" data-filter="ALL">Alles</button>
+              <button class="chip ${recipeFilter === 'QUICK' ? 'active' : ''}" data-action="recipe-filter" data-filter="QUICK">Snel (&lt; 20 min)</button>
+              <button class="chip ${recipeFilter === 'ELABORATE' ? 'active' : ''}" data-action="recipe-filter" data-filter="ELABORATE">Uitgebreid</button>
+            </div>
+            ${filtered.length ? filtered.map(r => `
+              <div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 6px 12px 14px;cursor:pointer" data-action="open-recipe" data-id="${r.id}">
+                <div class="meal-icon-box ${r.prepMinutes <= 20 ? 'quick' : ''}" style="width:46px;height:46px;border-radius:14px">${svgIcon('utensils', 21)}</div>
+                <div class="meal-info">
+                  <div class="meal-title serif" style="font-size:1.05rem">${esc(r.title)}</div>
+                  <div class="badge-row">
+                    <span class="prep-badge ${r.prepMinutes <= 20 ? 'quick' : 'elaborate'}">${r.prepMinutes} min</span>
+                    <span class="small muted">${r.ingredients.length} ingr. · ${portionLabel(state.portionTarget)}</span>
+                  </div>
+                  ${r.notes ? `<div class="small muted" style="margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.notes)}</div>` : ''}
+                </div>
+                <button class="icon-btn" data-action="delete-recipe" data-id="${r.id}" aria-label="Verwijder ${esc(r.title)}">${svgIcon('trash', 19)}</button>
+              </div>
+            `).join('') : `
+              <div class="card empty-card">
+                <div class="empty-icon">${svgIcon('book', 26)}</div>
+                <h3>Geen recepten gevonden</h3>
+                <div class="muted small">Importeer via een website-link (URL) of plak losse tekst met de knop 'Nieuw recept'.</div>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderGroceries() {
+        const list = buildGroceryList();
+        const total = list.length;
+        const checked = list.filter(i => i.isChecked).length;
+        const pct = total ? Math.round((checked / total) * 100) : 0;
+
+        const sections = AISLES.map(aisle => {
+          const items = list.filter(i => i.category === aisle.id);
+          if (!items.length) return '';
+          const remaining = items.filter(i => !i.isChecked).length;
+          return `
+            <div class="card">
+              <div class="aisle-header" style="background:${aisle.color}14">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="aisle-icon-wrap" style="background:${aisle.color}26;color:${aisle.color}">${svgIcon(aisle.icon, 18)}</div>
+                  <div><h3 style="font-size:1.05rem">${aisle.label}</h3><div class="small muted">${aisle.subtitle}</div></div>
+                </div>
+                <span class="aisle-count" style="${remaining === 0 ? `background:${aisle.color}28;color:${aisle.color}` : ''}">${remaining === 0 ? 'Klaar' : remaining + ' te pakken'}</span>
+              </div>
+              ${items.map(item => `
+                <div class="grocery-row ${item.isChecked ? 'checked' : ''}" data-action="toggle-grocery" data-key="${esc(item.key)}" data-custom="${item.isCustom ? item.customId : ''}">
+                  <div class="checkbox-box" style="${item.isChecked ? `background:${aisle.color};border-color:${aisle.color}` : ''}">${item.isChecked ? svgIcon('check', 18) : ''}</div>
+                  <div style="flex:1;min-width:0">
+                    <div class="grocery-name">${esc(item.name)}</div>
+                    <div class="xs" style="color:${item.isCustom ? 'var(--secondary)' : 'var(--ink-secondary)'};text-transform:none;letter-spacing:0;font-weight:500">${item.isCustom ? 'Los artikel' : esc(item.sources.join(', '))}</div>
+                  </div>
+                  <span class="qty-pill">${esc(item.displayQty)}</span>
+                  ${item.isCustom ? `<button class="icon-btn" style="width:40px;height:40px" data-action="delete-custom-grocery" data-custom="${item.customId}" aria-label="Verwijder">${svgIcon('trash', 17)}</button>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="card hero-card">
+            <div class="hero-banner grocery-bg" style="min-height:132px">
+              <button class="portion-pill" data-action="toggle-portions">${svgIcon('groups', 16)} ${portionLabel(state.portionTarget)}</button>
+              <div class="xs" style="opacity:0.88">Op looproute door de supermarkt</div>
+              <h1 style="margin-top:3px">Boodschappenlijst</h1>
+            </div>
+            <div class="hero-body">
+              <div class="row-between"><strong>${checked} van ${total} artikelen in de kar</strong><strong style="color:var(--primary)">${pct}%</strong></div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <div style="display:grid;grid-template-columns:1fr auto;gap:10px">
+                <button class="btn btn-primary" data-action="open-add-grocery">${svgIcon('plus', 18)} Los artikel</button>
+                <button class="btn btn-outline" data-action="clear-checked" ${checked ? '' : 'disabled'}>Wis vinkjes</button>
+              </div>
+            </div>
+          </section>
+          <div class="stack">${sections || `<div class="card empty-card"><div class="empty-icon">${svgIcon('basket', 26)}</div><h3>Je lijst is nog leeg</h3><div class="muted small">Spin eerst een weekmenu of voeg een los artikel toe.</div></div>`}</div>
+        `;
+      }
+
+      function renderSports() {
+        const sorted = [...state.sportEvents].sort((a, b) => a.dayIndex - b.dayIndex || String(a.timeText).localeCompare(String(b.timeText)));
+        const total = sorted.length;
+        const done = sorted.filter(s => s.isCompleted).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        return `
+          <section class="card hero-card">
+            <div class="hero-banner sport-bg" style="min-height:132px">
+              <div class="xs" style="opacity:0.88">Motivatie &amp; Google Agenda</div>
+              <h1 style="margin-top:3px">Sport &amp; Herinneringen</h1>
+            </div>
+            <div class="hero-body">
+              ${total ? `<div class="row-between"><strong>${done} van ${total} sportmomenten gehaald</strong>${done === total ? '<strong style="color:var(--primary)">Topweek!</strong>' : ''}</div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>` : ''}
+              <div style="display:grid;grid-template-columns:1fr ${done ? 'auto' : ''};gap:10px">
+                <button class="btn btn-primary" data-action="open-add-sport">${svgIcon('plus', 18)} Nieuw sportmoment</button>
+                ${done ? `<button class="btn btn-outline" data-action="reset-sports">Reset</button>` : ''}
+              </div>
+            </div>
+          </section>
+          <div class="stack">
+            ${sorted.length ? sorted.map(ev => {
+              const day = DAYS[ev.dayIndex] || DAYS[0];
+              return `
+                <div class="card sport-card ${ev.isCompleted ? 'done' : ''}">
+                  <div class="day-top">
+                    <div class="day-identity">
+                      <div class="day-badge ${ev.isCompleted ? 'elaborate' : 'quick'}" style="border-radius:14px;width:46px;height:46px">${day.short}</div>
+                      <div style="min-width:0">
+                        <h3>${esc(ev.sport)}</h3>
+                        <div style="color:var(--primary);font-weight:700;font-size:0.88rem">${esc(ev.who)}</div>
+                        <div class="small muted" style="display:flex;align-items:center;gap:5px;margin-top:2px">${svgIcon('clock', 13)} ${day.full} · ${esc(ev.timeText)}${ev.location ? ' · ' + esc(ev.location) : ''}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex">
+                      <button class="icon-btn" style="width:42px;height:42px" data-action="edit-sport" data-id="${ev.id}" aria-label="Bewerk">${svgIcon('edit', 18)}</button>
+                      <button class="icon-btn" style="width:42px;height:42px" data-action="delete-sport" data-id="${ev.id}" aria-label="Verwijder">${svgIcon('trash', 18)}</button>
+                    </div>
+                  </div>
+                  <div class="sport-actions">
+                    <button class="done-toggle ${ev.isCompleted ? 'checked' : ''}" data-action="toggle-sport" data-id="${ev.id}">${svgIcon(ev.isCompleted ? 'checkCircle' : 'circle', 19)} ${ev.isCompleted ? 'Gehaald!' : 'Afvinken'}</button>
+                    <button class="btn btn-secondary" data-action="sport-reminder" data-id="${ev.id}">${svgIcon('bell', 18)} Herinnering</button>
+                  </div>
+                </div>
+              `;
+            }).join('') : `
+              <div class="card empty-card">
+                <div class="empty-icon">${svgIcon('run', 28)}</div>
+                <h2>Nog geen sportmomenten</h2>
+                <div class="muted small" style="max-width:360px">Voeg jullie trainingen toe. Je ziet ze direct terug als 'Sport' in de Weekplanner en zet ze met 1 tik in Google Agenda.</div>
+                <div class="chips-scroll" style="width:100%;justify-content:center;flex-wrap:wrap;margin-top:6px">
+                  ${QUICK_SPORTS.map(s => `<button class="chip" style="color:var(--primary)" data-action="quick-sport" data-sport="${s}">+ ${s}</button>`).join('')}
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function render() {
+        const app = document.getElementById('app');
+        const focusedSearch = document.activeElement && document.activeElement.id === 'recipe-search';
+        const cursorPos = focusedSearch ? document.activeElement.selectionStart : null;
+        if (activeTab === 'week') app.innerHTML = renderWeek();
+        else if (activeTab === 'recipes') app.innerHTML = renderRecipes();
+        else if (activeTab === 'groceries') app.innerHTML = renderGroceries();
+        else app.innerHTML = renderSports();
+        renderNav();
+        const searchEl = document.getElementById('recipe-search');
+        if (searchEl) {
+          searchEl.addEventListener('input', e => { recipeSearch = e.target.value; render(); });
+          if (focusedSearch) { searchEl.focus(); if (cursorPos != null) searchEl.setSelectionRange(cursorPos, cursorPos); }
+        }
+      }
+
+      /* Modals */
+      function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
+      function openModal(html) {
+        document.getElementById('modal-root').innerHTML = `<div class="modal-backdrop" id="backdrop"><div class="modal-panel" role="dialog" aria-modal="true">${html}</div></div>`;
+        document.getElementById('backdrop').addEventListener('click', e => { if (e.target.id === 'backdrop') closeModal(); });
+      }
+
+      function openRecipeDetailModal(id) {
+        const r = state.recipes.find(x => x.id === id);
+        if (!r) return;
+        const factor = state.portionTarget / (r.baseServings > 0 ? r.baseServings : 4);
+        const steps = String(r.instructions || '').split('\n').map(s => s.trim()).filter(Boolean);
+        openModal(`
+          <div class="modal-header">
+            <div>
+              <span class="prep-badge ${r.prepMinutes <= 20 ? 'quick' : 'elaborate'}">${r.prepMinutes} min</span>
+              <h2 style="margin-top:8px">${esc(r.title)}</h2>
+            </div>
+            <button class="icon-btn" data-modal-close>${svgIcon('close', 21)}</button>
+          </div>
+          ${r.notes ? `<div class="note-box">${esc(r.notes)}</div>` : ''}
+          ${r.sourceUrl ? `<a class="btn btn-outline" href="${esc(r.sourceUrl.startsWith('http') ? r.sourceUrl : 'https://' + r.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;align-self:flex-start">${svgIcon('external', 16)} Open bronrecept</a>` : ''}
+          <div>
+            <div class="field-label">Ingrediënten (${portionLabel(state.portionTarget)})</div>
+            <div class="ing-preview-box">
+              ${r.ingredients.length ? r.ingredients.map(i => `
+                <div class="ing-row">
+                  <span class="dot" style="background:${(AISLE_MAP[i.category] || AISLES[3]).color}"></span>
+                  <span style="flex:1">${esc(i.name)}</span>
+                  <strong style="color:var(--primary)">${esc(formatScaledAmount(i.amount * factor, i.unit))}</strong>
+                </div>
+              `).join('') : '<div class="small muted">Geen ingrediënten opgeslagen.</div>'}
+            </div>
+          </div>
+          ${steps.length ? `
+            <div>
+              <div class="field-label">Bereidingswijze</div>
+              <div class="ing-preview-box">
+                ${steps.map(s => `<div class="step-line">${esc(s)}</div>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+          <div>
+            <div class="field-label">Inplannen op:</div>
+            <div class="chips-scroll">${DAYS.map(d => `<button class="chip active" data-assign-day="${d.index}" data-assign-id="${r.id}">${d.short}</button>`).join('')}</div>
+          </div>
+          <div class="row-between" style="margin-top:4px">
+            <button class="btn btn-danger-text" data-detail-delete="${r.id}">${svgIcon('trash', 17)} Verwijder</button>
+            <button class="btn btn-primary" data-modal-close>Sluiten</button>
+          </div>
+        `);
+      }
+
+      function openRecipePickerModal(dayIndex) {
+        const day = DAYS[dayIndex];
+        openModal(`
+          <div class="modal-header"><h2>Kies voor ${day.full}</h2><button class="icon-btn" data-modal-close>${svgIcon('close', 21)}</button></div>
+          <div class="stack" style="gap:8px">
+            ${state.recipes.map(r => `
+              <button class="meal-slot" style="text-align:left;width:100%" data-assign-day="${dayIndex}" data-assign-id="${r.id}">
+                <div class="meal-info"><div class="meal-title">${esc(r.title)}</div><div class="small muted">${r.ingredients.length} ingrediënten</div></div>
+                <span class="prep-badge ${r.prepMinutes <= 20 ? 'quick' : 'elaborate'}">${r.prepMinutes} min</span>
+              </button>
+            `).join('')}
+          </div>
+        `);
+      }
+
+      function openAddRecipeModal() {
+        let draftIngredients = [];
+        let draftUrl = '';
+        openModal(`
+          <div class="modal-header">
+            <div>
+              <h2>Nieuw recept</h2>
+              <div class="small muted">Haal Schema.org data op via een URL of plak losse tekst.</div>
+            </div>
+            <button class="icon-btn" data-modal-close>${svgIcon('close', 21)}</button>
+          </div>
+          <div class="url-import-box">
+            <div style="display:flex;align-items:center;gap:6px;color:var(--primary);font-weight:700;font-size:0.86rem">
+              ${svgIcon('link', 17)} Website-link importeren (URL)
+            </div>
+            <input id="rec-url" class="input" type="url" placeholder="https://www.ah.nl/allerhande/recept/..." />
+            <button id="fetch-url-btn" class="btn btn-primary btn-block">${svgIcon('download', 18)} Haal recept op</button>
+            <div id="url-status" class="url-status"></div>
+          </div>
+          <div>
+            <label class="field-label" for="paste-raw">Fallback: plak losse tekst of ingrediënten</label>
+            <textarea id="paste-raw" class="textarea" placeholder="Bijv.&#10;Romige courgettesoep&#10;20 min · 4 personen&#10;2 courgettes&#10;1 ui&#10;500 ml bouillon&#10;125 g crème fraîche"></textarea>
+          </div>
+          <button id="convert-btn" class="btn btn-outline btn-block">${svgIcon('sparkle', 18)} Zet tekst om naar receptkaart</button>
+          <div><label class="field-label" for="rec-title">Titel</label><input id="rec-title" class="input" type="text" placeholder="Bijv. Romige courgettesoep" /></div>
+          <div class="form-grid">
+            <div><label class="field-label" for="rec-min">Bereidingstijd (min)</label><input id="rec-min" class="input" type="number" value="20" min="5" max="240" /></div>
+            <div><label class="field-label" for="rec-serv">Bronporties</label><input id="rec-serv" class="input" type="number" step="0.5" value="4" min="1" max="12" /></div>
+          </div>
+          <div><label class="field-label" for="rec-steps">Bereidingswijze (optioneel)</label><textarea id="rec-steps" class="textarea" style="min-height:84px" placeholder="1. Snijd de groente...&#10;2. Kook de pasta..."></textarea></div>
+          <div><label class="field-label" for="rec-notes">Notitie (optioneel)</label><input id="rec-notes" class="input" type="text" placeholder="Bijv. Extra lekker met broodstengels" /></div>
+          <div id="draft-preview"></div>
+          <button id="save-rec-btn" class="btn btn-primary btn-block btn-lg">${svgIcon('check', 19)} Recept opslaan</button>
+        `);
+
+        function renderPreview() {
+          const box = document.getElementById('draft-preview');
+          if (!box) return;
+          if (!draftIngredients.length) { box.innerHTML = ''; return; }
+          const base = Math.max(1, parseFloat(document.getElementById('rec-serv').value) || 4);
+          const factor = state.portionTarget / base;
+          box.innerHTML = `
+            <div class="ing-preview-box">
+              <div class="field-label" style="margin:0">Ingrediënten voor ${portionLabel(state.portionTarget)} (${draftIngredients.length})</div>
+              ${draftIngredients.map((i, idx) => `
+                <div class="ing-row">
+                  <span class="dot" style="background:${(AISLE_MAP[i.category] || AISLES[3]).color}"></span>
+                  <strong style="color:var(--primary);min-width:68px;font-size:0.84rem">${esc(formatScaledAmount(i.amount * factor, i.unit))}</strong>
+                  <span style="flex:1">${esc(i.name)}</span>
+                  <button class="icon-btn" style="width:36px;height:36px" data-rm-ing="${idx}" aria-label="Verwijder">${svgIcon('trash', 15)}</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          box.querySelectorAll('[data-rm-ing]').forEach(btn => {
+            btn.addEventListener('click', () => { draftIngredients.splice(Number(btn.dataset.rmIng), 1); renderPreview(); });
+          });
+        }
+
+        document.getElementById('fetch-url-btn').addEventListener('click', async () => {
+          const btn = document.getElementById('fetch-url-btn');
+          const status = document.getElementById('url-status');
+          const urlVal = document.getElementById('rec-url').value.trim();
+          if (!urlVal) return;
+          btn.disabled = true;
+          btn.innerHTML = `${svgIcon('refresh', 18)} Bezig met ophalen...`;
+          btn.classList.add('spinning');
+          status.className = 'url-status';
+          status.textContent = '';
+          try {
+            const draft = await importRecipeFromUrl(urlVal);
+            document.getElementById('rec-title').value = draft.title;
+            document.getElementById('rec-min').value = draft.prepMinutes;
+            document.getElementById('rec-serv').value = draft.baseServings;
+            document.getElementById('rec-steps').value = draft.instructions || '';
+            draftUrl = draft.sourceUrl;
+            draftIngredients = draft.ingredients;
+            renderPreview();
+            status.className = 'url-status ok';
+            status.textContent = `Recept uitgelezen (${draft.ingredients.length} ingrediënten).`;
+          } catch (err) {
+            status.className = 'url-status err';
+            status.textContent = err.message || 'Ophalen mislukt. Gebruik het fallback tekstveld hieronder.';
+          } finally {
+            btn.disabled = false;
+            btn.classList.remove('spinning');
+            btn.innerHTML = `${svgIcon('download', 18)} Haal recept op`;
+          }
+        });
+
+        document.getElementById('convert-btn').addEventListener('click', () => {
+          const raw = document.getElementById('paste-raw').value;
+          if (!raw.trim()) return;
+          const draft = parseRecipeText(raw);
+          document.getElementById('rec-title').value = draft.title;
+          document.getElementById('rec-min').value = draft.prepMinutes;
+          document.getElementById('rec-serv').value = draft.baseServings;
+          if (draft.instructions) document.getElementById('rec-steps').value = draft.instructions;
+          if (draft.sourceUrl) draftUrl = draft.sourceUrl;
+          draftIngredients = draft.ingredients;
+          renderPreview();
+        });
+
+        document.getElementById('rec-serv').addEventListener('input', renderPreview);
+
+        document.getElementById('save-rec-btn').addEventListener('click', () => {
+          const raw = document.getElementById('paste-raw').value;
+          const titleVal = document.getElementById('rec-title').value.trim();
+          if (!titleVal && !raw.trim()) { showToast('Vul een titel, link of recepttekst in'); return; }
+          const fb = raw.trim() ? parseRecipeText(raw) : null;
+          state.recipes.unshift({
+            id: uid('r'),
+            title: titleVal || (fb ? fb.title : 'Nieuw recept'),
+            prepMinutes: Math.min(240, Math.max(5, parseInt(document.getElementById('rec-min').value, 10) || 20)),
+            baseServings: Math.min(12, Math.max(1, parseFloat(document.getElementById('rec-serv').value) || 4)),
+            sourceUrl: draftUrl || (fb ? fb.sourceUrl : ''),
+            notes: document.getElementById('rec-notes').value.trim(),
+            instructions: document.getElementById('rec-steps').value.trim() || (fb ? fb.instructions : ''),
+            ingredients: draftIngredients.length ? draftIngredients : (fb ? fb.ingredients : [])
+          });
+          saveState();
+          closeModal();
+          render();
+          showToast('Recept opgeslagen in je lijst');
+        });
+      }
+
+      function openAddGroceryModal() {
+        let selectedCat = 'PRODUCE';
+        openModal(`
+          <div class="modal-header"><h2>Los artikel toevoegen</h2><button class="icon-btn" data-modal-close>${svgIcon('close', 21)}</button></div>
+          <div><label class="field-label" for="g-name">Wat heb je nodig?</label><input id="g-name" class="input" type="text" placeholder="Bijv. Bananen, halfvolle melk, brood" /></div>
+          <div><label class="field-label" for="g-qty">Hoeveelheid</label><input id="g-qty" class="input" type="text" value="1 stuk" /></div>
+          <div><div class="field-label">Afdeling</div><div class="chips-scroll">${AISLES.map(a => `<button class="chip ${a.id === selectedCat ? 'active' : ''}" data-gcat="${a.id}">${a.label}</button>`).join('')}</div></div>
+          <button id="g-save" class="btn btn-primary btn-block">Toevoegen aan lijst</button>
+        `);
+        document.querySelectorAll('[data-gcat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedCat = btn.dataset.gcat;
+            document.querySelectorAll('[data-gcat]').forEach(b => b.classList.toggle('active', b.dataset.gcat === selectedCat));
+          });
+        });
+        document.getElementById('g-save').addEventListener('click', () => {
+          const name = document.getElementById('g-name').value.trim();
+          if (!name) return;
+          state.customGroceries.unshift({ id: uid('g'), name, qty: document.getElementById('g-qty').value.trim() || '1x', category: selectedCat, isChecked: false });
+          saveState(); closeModal(); render(); showToast(`${name} toegevoegd`);
+        });
+      }
+
+      function openSportModal(existing = null, prefillSport = '') {
+        let dayIndex = existing ? existing.dayIndex : 1;
+        openModal(`
+          <div class="modal-header"><h2>${existing ? 'Bewerk sportmoment' : 'Nieuw sportmoment'}</h2><button class="icon-btn" data-modal-close>${svgIcon('close', 21)}</button></div>
+          <div><label class="field-label" for="sp-who">Wie sport er?</label><input id="sp-who" class="input" type="text" placeholder="Bijv. Kind (9), Mama, Papa, Gezin" value="${esc(existing ? existing.who : '')}" /></div>
+          <div><label class="field-label" for="sp-name">Welke sport?</label><input id="sp-name" class="input" type="text" placeholder="Bijv. Voetbal, Zwemles, Hardlopen" value="${esc(existing ? existing.sport : prefillSport)}" /></div>
+          <div><div class="field-label">Dag van de week</div><div class="chips-scroll">${DAYS.map(d => `<button class="chip ${d.index === dayIndex ? 'active' : ''}" data-spday="${d.index}">${d.short}</button>`).join('')}</div></div>
+          <div class="form-grid">
+            <div><label class="field-label" for="sp-time">Tijdstip</label><input id="sp-time" class="input" type="text" value="${esc(existing ? existing.timeText : '17:00')}" /></div>
+            <div><label class="field-label" for="sp-dur">Duur (min)</label><input id="sp-dur" class="input" type="number" min="15" max="240" value="${existing ? existing.durationMinutes : 60}" /></div>
+          </div>
+          <div class="form-grid">
+            <div><label class="field-label" for="sp-loc">Locatie (optioneel)</label><input id="sp-loc" class="input" type="text" value="${esc(existing ? existing.location : '')}" /></div>
+            <div><label class="field-label" for="sp-rem">Melding (min vooraf)</label><input id="sp-rem" class="input" type="number" min="0" max="120" value="${existing ? existing.reminderMinutes : 30}" /></div>
+          </div>
+          <div class="info-box">${svgIcon('calendar', 18)}<span>Met de knop 'Herinnering' open je direct een wekelijkse Google Agenda-link.</span></div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px"><button class="btn btn-soft" data-modal-close>Annuleren</button><button id="sp-save" class="btn btn-primary">Opslaan</button></div>
+        `);
+        document.querySelectorAll('[data-spday]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            dayIndex = Number(btn.dataset.spday);
+            document.querySelectorAll('[data-spday]').forEach(b => b.classList.toggle('active', Number(b.dataset.spday) === dayIndex));
+          });
+        });
+        document.getElementById('sp-save').addEventListener('click', () => {
+          const sport = document.getElementById('sp-name').value.trim();
+          if (!sport) { showToast('Vul een sport in'); return; }
+          const entry = {
+            id: existing ? existing.id : uid('s'),
+            who: document.getElementById('sp-who').value.trim() || 'Gezin',
+            sport, dayIndex,
+            timeText: document.getElementById('sp-time').value.trim() || '17:00',
+            durationMinutes: Math.max(15, parseInt(document.getElementById('sp-dur').value, 10) || 60),
+            location: document.getElementById('sp-loc').value.trim(),
+            reminderMinutes: Math.max(0, parseInt(document.getElementById('sp-rem').value, 10) || 30),
+            isCompleted: existing ? !!existing.isCompleted : false
+          };
+          if (existing) state.sportEvents = state.sportEvents.map(x => x.id === existing.id ? entry : x);
+          else state.sportEvents.push(entry);
+          saveState(); closeModal(); render(); showToast(existing ? 'Sportmoment bijgewerkt' : 'Sportmoment opgeslagen');
+        });
+      }
+
+      /* Event Delegation */
+      document.addEventListener('click', e => {
+        const target = e.target.closest('[data-action],[data-modal-close],[data-assign-day],[data-detail-delete]');
+        if (!target) return;
+        if (target.hasAttribute('data-modal-close')) { closeModal(); return; }
+
+        if (target.hasAttribute('data-assign-day')) {
+          const dayIndex = Number(target.dataset.assignDay);
+          const rec = state.recipes.find(r => r.id === target.dataset.assignId);
+          if (rec) {
+            const plan = state.weekPlan.find(p => p.dayIndex === dayIndex);
+            if (plan) { plan.recipeId = rec.id; plan.mode = rec.prepMinutes <= 20 ? 'QUICK' : 'ELABORATE'; }
+            saveState(); closeModal(); render(); showToast(`${rec.title} gepland op ${DAYS[dayIndex].full.toLowerCase()}`);
+          }
+          return;
+        }
+        if (target.hasAttribute('data-detail-delete')) {
+          const id = target.dataset.detailDelete;
+          state.recipes = state.recipes.filter(r => r.id !== id);
+          state.weekPlan.forEach(p => { if (p.recipeId === id) p.recipeId = null; });
+          saveState(); closeModal(); render(); showToast('Recept verwijderd');
+          return;
+        }
+
+        const action = target.dataset.action;
+        if (action === 'tab') { activeTab = target.dataset.tab; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        else if (action === 'toggle-portions') { state.portionTarget = state.portionTarget === 3.5 ? 4 : 3.5; saveState(); render(); showToast(`Hoeveelheden omgerekend naar ${portionLabel(state.portionTarget)}`); }
+        else if (action === 'spin-all') {
+          if (!state.recipes.length || spinningAll) return;
+          spinningAll = true; render();
+          setTimeout(() => {
+            const modes = state.weekPlan.map(p => p.mode);
+            state.weekPlan = optimizeWeekPlan(state.recipes, modes);
+            spinningAll = false; saveState(); render();
+            showToast('Slim weekmenu opgesteld met gedeelde verse ingrediënten!');
+          }, 380);
+        } else if (action === 'spin-day') {
+          const dayIndex = Number(target.dataset.day);
+          if (!state.recipes.length || spinningDay !== null) return;
+          spinningDay = dayIndex; render();
+          setTimeout(() => {
+            const plan = state.weekPlan.find(p => p.dayIndex === dayIndex);
+            const byId = Object.fromEntries(state.recipes.map(r => [r.id, r]));
+            const others = state.weekPlan.filter(p => p.dayIndex !== dayIndex).map(p => byId[p.recipeId]).filter(Boolean);
+            const pick = pickSmartDayCandidate(state.recipes, plan.mode, plan.recipeId, others);
+            if (pick) plan.recipeId = pick.id;
+            spinningDay = null; saveState(); render();
+            if (pick) showToast(`${DAYS[dayIndex].full}: ${pick.title}`);
+          }, 260);
+        } else if (action === 'set-mode') {
+          const dayIndex = Number(target.dataset.day);
+          const newMode = target.dataset.mode;
+          const plan = state.weekPlan.find(p => p.dayIndex === dayIndex);
+          if (plan) {
+            plan.mode = newMode;
+            const byId = Object.fromEntries(state.recipes.map(r => [r.id, r]));
+            const cur = byId[plan.recipeId];
+            if (!cur || (cur.prepMinutes <= 20) !== (newMode === 'QUICK')) {
+              const others = state.weekPlan.filter(p => p.dayIndex !== dayIndex).map(p => byId[p.recipeId]).filter(Boolean);
+              const pick = pickSmartDayCandidate(state.recipes, newMode, plan.recipeId, others);
+              if (pick) plan.recipeId = pick.id;
+            }
+            saveState(); render();
+          }
+        } else if (action === 'pick-recipe') { e.stopPropagation(); openRecipePickerModal(Number(target.dataset.day)); }
+        else if (action === 'open-recipe') { if (target.dataset.id) openRecipeDetailModal(target.dataset.id); }
+        else if (action === 'recipe-filter') { recipeFilter = target.dataset.filter; render(); }
+        else if (action === 'open-add-recipe') { openAddRecipeModal(); }
+        else if (action === 'delete-recipe') {
+          e.stopPropagation();
+          const id = target.dataset.id;
+          state.recipes = state.recipes.filter(r => r.id !== id);
+          state.weekPlan.forEach(p => { if (p.recipeId === id) p.recipeId = null; });
+          saveState(); render(); showToast('Recept verwijderd');
+        } else if (action === 'toggle-grocery') {
+          const customId = target.dataset.custom;
+          if (customId) {
+            const item = state.customGroceries.find(c => c.id === customId);
+            if (item) item.isChecked = !item.isChecked;
+          } else {
+            state.checkedGroceries[target.dataset.key] = !state.checkedGroceries[target.dataset.key];
+          }
+          saveState(); render();
+        } else if (action === 'delete-custom-grocery') {
+          e.stopPropagation();
+          state.customGroceries = state.customGroceries.filter(c => c.id !== target.dataset.custom);
+          saveState(); render();
+        } else if (action === 'open-add-grocery') { openAddGroceryModal(); }
+        else if (action === 'clear-checked') {
+          state.checkedGroceries = {};
+          state.customGroceries = state.customGroceries.filter(c => !c.isChecked);
+          saveState(); render(); showToast('Alle vinkjes gewist');
+        } else if (action === 'open-add-sport') { openSportModal(null, ''); }
+        else if (action === 'quick-sport') { openSportModal(null, target.dataset.sport); }
+        else if (action === 'edit-sport') {
+          const ev = state.sportEvents.find(x => x.id === target.dataset.id);
+          if (ev) openSportModal(ev, '');
+        } else if (action === 'delete-sport') {
+          state.sportEvents = state.sportEvents.filter(x => x.id !== target.dataset.id);
+          saveState(); render(); showToast('Sportmoment verwijderd');
+        } else if (action === 'toggle-sport') {
+          const ev = state.sportEvents.find(x => x.id === target.dataset.id);
+          if (ev) ev.isCompleted = !ev.isCompleted;
+          saveState(); render();
+        } else if (action === 'sport-reminder') {
+          const ev = state.sportEvents.find(x => x.id === target.dataset.id);
+          if (ev) {
+            window.open(buildGoogleCalendarUrl(ev), '_blank', 'noopener,noreferrer');
+            showToast(`Google Agenda geopend voor ${ev.sport}`);
+          }
+        } else if (action === 'reset-sports') {
+          state.sportEvents.forEach(s => { s.isCompleted = false; });
+          saveState(); render(); showToast('Alle sportvinkjes gereset voor de nieuwe week');
+        }
+      });
+
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

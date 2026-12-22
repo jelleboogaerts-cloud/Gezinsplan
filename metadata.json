@@ -1,0 +1,6 @@
+{
+  "name": "Gezinsplan",
+  "description": "Overzichtelijke Nederlandse gezinsplanner voor weekmenu's, recepten, boodschappenlijst per supermarktafdeling en sportmomenten met Google Agenda-herinneringen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

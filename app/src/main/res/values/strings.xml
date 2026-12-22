@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Gezinsplan</string>
+
+    <!-- Bottom navigation tabs -->
+    <string name="tab_weekplanner">Week</string>
+    <string name="tab_recipes">Recepten</string>
+    <string name="tab_groceries">Boodschappen</string>
+    <string name="tab_sports">Sport</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_family_dinner_banner">Gezellige gezinstafel met huisgemaakte pasta</string>
+    <string name="cd_groceries_banner">Verse boodschappen in een mand</string>
+    <string name="cd_sports_banner">Sportspullen van het gezin op houten vloer</string>
+    <string name="cd_spin_day">Spin opnieuw voor deze dag</string>
+    <string name="cd_delete_recipe">Verwijder recept</string>
+    <string name="cd_delete_sport">Verwijder sportmoment</string>
+    <string name="cd_edit_sport">Bewerk sportmoment</string>
+    <string name="cd_open_recipe">Bekijk receptdetails</string>
+    <string name="cd_close">Sluiten</string>
+    <string name="cd_add_grocery">Voeg los artikel toe</string>
+</resources>
