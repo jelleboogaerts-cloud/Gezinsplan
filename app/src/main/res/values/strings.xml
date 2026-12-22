@@ -18,4 +18,11 @@
     <string name="cd_open_recipe">Bekijk receptdetails</string>
     <string name="cd_close">Sluiten</string>
     <string name="cd_add_grocery">Voeg los artikel toe</string>
+    <string name="cd_recipe_photo_preview">Voorbeeld van gekozen receptfoto of screenshot</string>
+    <string name="recipe_photo_section_title">Screenshot of foto uitlezen</string>
+    <string name="recipe_photo_section_hint">Werkt direct op je telefoon, ook bij geblokkeerde websites.</string>
+    <string name="recipe_photo_pick_button">Kies screenshot of foto</string>
+    <string name="recipe_photo_scanning">Tekst uit afbeelding lezen...</string>
+    <string name="recipe_photo_replace_button">Andere afbeelding kiezen</string>
+    <string name="recipe_new_button_label">Nieuw recept (foto, URL of tekst)</string>
 </resources>

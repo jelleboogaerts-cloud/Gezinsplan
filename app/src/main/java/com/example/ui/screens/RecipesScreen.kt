@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -54,6 +55,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.FamilyPortionTarget
+import com.example.data.ImageImportResult
 import com.example.data.IngredientItem
 import com.example.data.RecipeModel
 import com.example.data.UrlImportResult
@@ -73,6 +75,7 @@ fun RecipesScreen(
     state: GezinsplanUiState,
     onPortionTargetChange: (FamilyPortionTarget) -> Unit,
     onImportFromUrl: suspend (String) -> UrlImportResult,
+    onImportFromImage: suspend (Uri) -> ImageImportResult,
     onAddRecipe: (
         title: String,
         prepMinutes: Int,
@@ -149,7 +152,7 @@ fun RecipesScreen(
                         Icon(imageVector = Icons.Rounded.Add, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Nieuw recept (URL of tekst)",
+                            text = stringResource(R.string.recipe_new_button_label),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold
                         )
@@ -280,6 +283,7 @@ fun RecipesScreen(
         AddRecipeSheet(
             portionTarget = state.portionTarget,
             onImportFromUrl = onImportFromUrl,
+            onImportFromImage = onImportFromImage,
             onDismiss = { showAddDialog = false },
             onSave = { title, prepMinutes, baseServings, sourceUrl, notes, instructions, ingredients ->
                 onAddRecipe(title, prepMinutes, baseServings, sourceUrl, notes, instructions, ingredients)

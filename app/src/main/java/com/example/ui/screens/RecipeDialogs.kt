@@ -1,8 +1,13 @@
 package com.example.ui.screens
 
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.AddPhotoAlternate
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
@@ -27,6 +33,7 @@ import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -49,6 +56,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -60,8 +69,10 @@ import com.example.R
 import com.example.data.DayOfWeekNl
 import com.example.data.DutchRecipeParser
 import com.example.data.FamilyPortionTarget
+import com.example.data.ImageImportResult
 import com.example.data.IngredientItem
 import com.example.data.QuantityFormatter
+import com.example.data.RecipeImageExtractor
 import com.example.data.RecipeModel
 import com.example.data.UrlImportResult
 import com.example.ui.components.AisleBadgeDot
@@ -73,6 +84,7 @@ import kotlinx.coroutines.launch
 fun AddRecipeSheet(
     portionTarget: FamilyPortionTarget,
     onImportFromUrl: suspend (String) -> UrlImportResult,
+    onImportFromImage: suspend (Uri) -> ImageImportResult,
     onDismiss: () -> Unit,
     onSave: (
         title: String,
@@ -86,6 +98,12 @@ fun AddRecipeSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+
+    var previewBitmap by remember { mutableStateOf<Bitmap?>(null) }
+    var isScanningImage by remember { mutableStateOf(false) }
+    var imageStatusMessage by remember { mutableStateOf<String?>(null) }
+    var imageIsError by remember { mutableStateOf(false) }
 
     var urlInput by remember { mutableStateOf("") }
     var isFetchingUrl by remember { mutableStateOf(false) }
@@ -101,6 +119,40 @@ fun AddRecipeSheet(
     var instructions by remember { mutableStateOf("") }
     var parsedIngredients by remember { mutableStateOf<List<IngredientItem>>(emptyList()) }
     var hasParsed by remember { mutableStateOf(false) }
+
+    val photoPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                isScanningImage = true
+                imageStatusMessage = null
+                imageIsError = false
+                previewBitmap = RecipeImageExtractor.decodePreviewBitmap(context, uri)
+                when (val result = onImportFromImage(uri)) {
+                    is ImageImportResult.Success -> {
+                        val draft = result.draft
+                        title = draft.title
+                        prepMinutesText = draft.prepMinutes.toString()
+                        baseServingsText = if (draft.baseServings % 1.0 == 0.0) {
+                            draft.baseServings.toInt().toString()
+                        } else draft.baseServings.toString()
+                        instructions = draft.instructions
+                        if (result.notes.isNotBlank()) notes = result.notes
+                        parsedIngredients = draft.ingredients
+                        hasParsed = true
+                        val stepLabel = if (result.stepCount == 1) "1 stap" else "${result.stepCount} stappen"
+                        imageStatusMessage = "Recept uitgelezen (${draft.ingredients.size} ingrediënten, $stepLabel). Controleer hieronder en sla op."
+                    }
+                    is ImageImportResult.Error -> {
+                        imageIsError = true
+                        imageStatusMessage = result.message
+                    }
+                }
+                isScanningImage = false
+            }
+        }
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -127,7 +179,7 @@ fun AddRecipeSheet(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Importeer via een website-link (Schema.org) of plak losse tekst.",
+                        text = "Kies een screenshot/foto, plak een link of losse tekst.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -140,7 +192,100 @@ fun AddRecipeSheet(
                 }
             }
 
-            // 1. Website URL Import via CORS proxy (api.allorigins.win)
+            // 1. Screenshot / Photo Extraction via zero-permission Android Photo Picker
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.AddPhotoAlternate,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.secondary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.recipe_photo_section_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                    }
+                    Text(
+                        text = stringResource(R.string.recipe_photo_section_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    previewBitmap?.let { bmp ->
+                        Image(
+                            bitmap = bmp.asImageBitmap(),
+                            contentDescription = stringResource(R.string.cd_recipe_photo_preview),
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(150.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                        )
+                    }
+                    Button(
+                        onClick = {
+                            photoPickerLauncher.launch(
+                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                            )
+                        },
+                        enabled = !isScanningImage && !isFetchingUrl,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondary,
+                            contentColor = MaterialTheme.colorScheme.onSecondary
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .testTag("pick_recipe_photo_button"),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        if (isScanningImage) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.onSecondary
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(stringResource(R.string.recipe_photo_scanning))
+                        } else {
+                            Icon(
+                                imageVector = Icons.Rounded.AddPhotoAlternate,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = stringResource(
+                                    if (previewBitmap == null) R.string.recipe_photo_pick_button
+                                    else R.string.recipe_photo_replace_button
+                                )
+                            )
+                        }
+                    }
+                    imageStatusMessage?.let { msg ->
+                        Text(
+                            text = msg,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (imageIsError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+            }
+
+            // 2. Website URL Import via CORS proxies
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),

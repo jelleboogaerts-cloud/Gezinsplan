@@ -100,6 +100,7 @@ private enum class GezinsTab(
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        configureAppCheck(this, intent)
         enableEdgeToEdge()
         setContent {
             GezinsplanTheme {
@@ -269,6 +270,7 @@ private fun GezinsplanApp(
                                     state = state,
                                     onPortionTargetChange = viewModel::setPortionTarget,
                                     onImportFromUrl = viewModel::importRecipeFromUrl,
+                                    onImportFromImage = viewModel::importRecipeFromImage,
                                     onAddRecipe = viewModel::addRecipe,
                                     onDeleteRecipe = viewModel::deleteRecipe,
                                     onOpenRecipe = { selectedRecipeForDetail = it }

@@ -1,6 +1,7 @@
 package com.example.ui
 
 import android.app.Application
+import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.AisleCategory
@@ -10,9 +11,11 @@ import com.example.data.FamilyPortionTarget
 import com.example.data.GezinsplanRepository
 import com.example.data.GroceryAggregator
 import com.example.data.GroceryItemUi
+import com.example.data.ImageImportResult
 import com.example.data.IngredientItem
 import com.example.data.MealMode
 import com.example.data.OverlapOptimizer
+import com.example.data.RecipeImageExtractor
 import com.example.data.RecipeModel
 import com.example.data.RecipeUrlImporter
 import com.example.data.SportEventModel
@@ -163,6 +166,10 @@ class GezinsplanViewModel(application: Application) : AndroidViewModel(applicati
 
     suspend fun importRecipeFromUrl(url: String): UrlImportResult {
         return RecipeUrlImporter.importFromUrl(url)
+    }
+
+    suspend fun importRecipeFromImage(uri: Uri): ImageImportResult {
+        return RecipeImageExtractor.extractFromUri(getApplication(), uri)
     }
 
     fun addRecipe(
